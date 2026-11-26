@@ -1,0 +1,2510 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بازی و انیمیشن تعاملی اثبات قضایای هندسی (۵ تا ۳۴) — ریاضی نهم</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/b-zar-font@v1.0.0/B-Zar-font-face.css" rel="stylesheet" type="text/css" />
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/b-nazanin-font@v1.0.0/B-Nazanin-font-face.css" rel="stylesheet" type="text/css" />
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'B Zar', 'Vazirmatn', Tahoma, sans-serif;
+      font-weight: bold;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0f766e 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      padding: 16px;
+      line-height: 1.6;
+    }
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .top-bar {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 14px;
+      padding: 14px 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-right: 6px solid #0f766e;
+    }
+    .brand-title {
+      font-size: 19px;
+      color: #0f172a;
+    }
+    .brand-sub {
+      font-size: 13px;
+      color: #334155;
+      margin-top: 2px;
+    }
+    .brand-link {
+      color: #0f766e;
+      text-decoration: underline;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .score-pill {
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-family: 'B Zar', 'Vazirmatn', Tahoma, sans-serif;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #ffffff;
+      background-color: #1d4ed8;
+    }
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      opacity: 0.96;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-teal {
+      background-color: #0f766e;
+    }
+    .btn-amber {
+      background-color: #d97706;
+    }
+    .btn-slate {
+      background-color: #334155;
+    }
+    .btn-outline {
+      background-color: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #cbd5e1;
+    }
+    .selector-card {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 14px;
+      padding: 14px 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      margin-bottom: 16px;
+    }
+    .selector-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .selector-label {
+      font-size: 15px;
+      color: #0f172a;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 9px;
+      gap: 3px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-family: 'B Zar', 'Vazirmatn', Tahoma, sans-serif;
+      font-weight: bold;
+      font-size: 13.5px;
+      cursor: pointer;
+      color: #334155;
+    }
+    .mode-btn.active {
+      background: #0f766e;
+      color: #ffffff;
+    }
+    .theorem-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+    }
+    .t-pill {
+      flex: 0 0 auto;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-family: 'B Zar', 'Vazirmatn', Tahoma, sans-serif;
+      font-weight: bold;
+      font-size: 13.5px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .t-pill:hover {
+      border-color: #0f766e;
+      background: #f0fdfa;
+    }
+    .t-pill.active {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+    .t-pill.completed::after {
+      content: "✓";
+      margin-right: 4px;
+      color: #15803d;
+      font-weight: bold;
+    }
+    .t-pill.active.completed::after {
+      color: #bbf7d0;
+    }
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .stage-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .panel {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    }
+    .theorem-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .theorem-statement {
+      font-size: 17px;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+    .fg-strip {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .fg-line {
+      margin-bottom: 4px;
+    }
+    .fg-line:last-child {
+      margin-bottom: 0;
+    }
+    .canvas-frame {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      position: relative;
+    }
+    .canvas-frame svg {
+      width: 100%;
+      max-width: 420px;
+      height: 255px;
+      display: block;
+      margin: 0 auto;
+      overflow: visible;
+    }
+    .fig-caption {
+      font-size: 13.5px;
+      color: #334155;
+      margin-top: 6px;
+    }
+    .anim-callout {
+      margin-top: 10px;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-right: 4px solid #1d4ed8;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 14px;
+      color: #1e3a8a;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    .anim-callout.highlight-pulse {
+      animation: pulseGlow 0.65s ease;
+    }
+    @keyframes pulseGlow {
+      0% { background: #fef08a; }
+      100% { background: #eff6ff; }
+    }
+    .step-progress-wrap {
+      margin-bottom: 12px;
+    }
+    .step-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0f766e, #1d4ed8);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .step-card {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      transition: all 0.25s ease;
+      opacity: 0.55;
+    }
+    .step-card.revealed {
+      opacity: 1;
+      background: #ffffff;
+      border-color: #cbd5e1;
+      animation: stepSlideIn 0.32s ease;
+    }
+    .step-card.current {
+      opacity: 1;
+      background: #f0fdfa;
+      border-color: #0f766e;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.14);
+    }
+    .step-card.hidden-locked {
+      background: #f1f5f9;
+      border-style: dashed;
+      color: #64748b;
+    }
+    @keyframes stepSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .step-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      font-size: 13px;
+      color: #0f766e;
+    }
+    .step-body {
+      font-size: 14.5px;
+      color: #0f172a;
+      line-height: 1.65;
+    }
+    .quiz-box {
+      background: #fffbeb;
+      border: 1.5px solid #fbbf24;
+      border-radius: 11px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .quiz-q {
+      font-size: 14.5px;
+      color: #78350f;
+      margin-bottom: 8px;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+    }
+    .opt-btn {
+      border: 1.5px solid #d97706;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-family: 'B Zar', 'Vazirmatn', Tahoma, sans-serif;
+      font-weight: bold;
+      font-size: 13.5px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: #fef3c7;
+    }
+    .opt-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+    .opt-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+    .quiz-feedback {
+      margin-top: 8px;
+      font-size: 13.5px;
+      min-height: 22px;
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    /* استایل‌های هندسی SVG و انیمیشن */
+    .el-base {
+      stroke: #0f172a;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: opacity 0.35s ease, stroke-width 0.35s ease;
+    }
+    .el-dash {
+      stroke: #64748b;
+      stroke-width: 1.7;
+      stroke-dasharray: 4,3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: opacity 0.35s ease, stroke 0.35s ease;
+    }
+    .el-accent {
+      stroke: #dc2626;
+      stroke-width: 2.3;
+      fill: rgba(220, 38, 38, 0.08);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: opacity 0.35s ease, stroke-width 0.35s ease;
+    }
+    .el-step-focus {
+      stroke: #0d9488 !important;
+      stroke-width: 3.2 !important;
+      filter: drop-shadow(0 0 5px rgba(13, 148, 136, 0.55));
+    }
+    .el-congruent-a {
+      stroke: #1d4ed8 !important;
+      stroke-width: 2.6 !important;
+      fill: rgba(29, 78, 216, 0.14) !important;
+    }
+    .el-congruent-b {
+      stroke: #059669 !important;
+      stroke-width: 2.6 !important;
+      fill: rgba(5, 150, 105, 0.14) !important;
+    }
+    .el-dimmed {
+      opacity: 0.28;
+    }
+    .lbl-base {
+      font-family: 'Times New Roman', 'B Nazanin', serif;
+      font-size: 14px;
+      font-weight: bold;
+      font-style: italic;
+      fill: #0f172a;
+    }
+    .lbl-fa {
+      font-family: 'B Nazanin', 'Vazirmatn', serif;
+      font-size: 13px;
+      font-weight: bold;
+      fill: #0f172a;
+    }
+    svg text {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    /* چیدمان ریاضی LTR درون متن RTL */
+    .mt {
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+      display: inline-block;
+      white-space: nowrap;
+      font-size: 13.2pt;
+      font-weight: bold;
+      line-height: 1.2;
+      vertical-align: middle;
+      padding: 0 2px;
+    }
+    .mt .num, .mt .txt {
+      font-family: 'B Nazanin', 'Vazirmatn', Tahoma, serif;
+      font-weight: bold;
+    }
+    .mt .var {
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: bold;
+      font-style: italic;
+    }
+    .mt .sym {
+      font-family: 'Times New Roman', 'Symbol', Tahoma, serif;
+      font-weight: bold;
+      padding: 0 1px;
+    }
+    .fa-label {
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-family: 'B Zar', 'Vazirmatn', Tahoma, sans-serif;
+      font-weight: bold;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div>
+        <div class="brand-title">🎮 بازی و انیمیشن تعاملی اثبات قضایای هندسی (شماره ۵ تا ۳۴)</div>
+        <div class="brand-sub">
+          فصل سوم ریاضی نهم — تنظیم: مهدی راه‌نما | گروه آموزشی ریاضی دوره اول متوسطه چهارمحال و بختیاری |
+          <a href="https://shad.ir/Math_chb" target="_blank" rel="noopener noreferrer" class="brand-link">https://shad.ir/Math_chb</a>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="score-pill">⭐ امتیاز بازی: <span id="score-val">۰</span></div>
+        <button type="button" class="btn btn-slate" id="prev-theorem-btn">→ قضیه قبلی</button>
+        <button type="button" class="btn btn-slate" id="next-theorem-btn">قضیه بعدی ←</button>
+        <button type="button" class="btn btn-teal" id="download-html-btn">⬇️ دانلود فایل HTML</button>
+      </div>
+    </header>
+
+    <section class="selector-card">
+      <div class="selector-header">
+        <div class="selector-label">انتخاب قضیه (۳۰ قضیه از شماره ۵ تا ۳۴):</div>
+        <div class="mode-switch" role="tablist" aria-label="حالت یادگیری">
+          <button type="button" class="mode-btn active" id="mode-anim-btn">🎬 حالت انیمیشن مرحله‌به‌مرحله</button>
+          <button type="button" class="mode-btn" id="mode-game-btn">🧩 حالت بازی و چالش هم‌نهشتی</button>
+        </div>
+      </div>
+      <div class="theorem-pills" id="theorem-pills"></div>
+    </section>
+
+    <main class="stage-grid">
+      <section class="panel">
+        <div class="theorem-badge" id="t-badge">قضیه ۵ از ۳۰</div>
+        <h1 class="theorem-statement" id="t-title"></h1>
+        <div class="fg-strip">
+          <div class="fg-line"><strong>فرض:</strong> <span id="t-given"></span></div>
+          <div class="fg-line"><strong>حکم:</strong> <span id="t-goal"></span></div>
+        </div>
+        <div class="canvas-frame">
+          <div id="svg-host"></div>
+          <div class="fig-caption" id="t-cap"></div>
+        </div>
+        <div class="anim-callout" id="anim-callout"></div>
+      </section>
+
+      <section class="panel">
+        <div class="step-progress-wrap">
+          <div class="step-progress-meta">
+            <span id="step-counter-text">مرحله ۰ از ۰</span>
+            <span id="completion-status-text">در حال یادگیری</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div id="quiz-area" style="display:none;" class="quiz-box">
+          <div class="quiz-q" id="quiz-question-text"></div>
+          <div class="quiz-options" id="quiz-options-grid"></div>
+          <div class="quiz-feedback" id="quiz-feedback-text"></div>
+        </div>
+
+        <div class="steps-list" id="steps-list"></div>
+
+        <div class="controls-row">
+          <div class="controls-group">
+            <button type="button" class="btn" id="next-step-btn">▶ مرحله بعد</button>
+            <button type="button" class="btn btn-amber" id="auto-play-btn">🎞️ پخش خودکار</button>
+            <button type="button" class="btn btn-outline" id="reset-step-btn">↺ شروع مجدد قضیه</button>
+          </div>
+          <button type="button" class="btn btn-teal" id="show-all-btn">👁️ نمایش کامل اثبات</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const faDigits = {
+      '0': '۰', '1': '۱', '2': '۲', '3': '۳', '4': '۴',
+      '5': '۵', '6': '۶', '7': '۷', '8': '۸', '9': '۹'
+    };
+    function toFa(val) {
+      return String(val).replace(/[0-9]/g, d => faDigits[d]);
+    }
+    function mt(content) {
+      return `<span class="mt">${content}</span>`;
+    }
+    function v(name) {
+      return `<span class="var">${name}</span>`;
+    }
+    function n(val) {
+      return `<span class="num">${toFa(val)}</span>`;
+    }
+    function s(sym) {
+      return `<span class="sym">${sym}</span>`;
+    }
+    function fa(txt) {
+      return `<span class="fa-label">${toFa(txt)}</span>`;
+    }
+    function triAbove(contentHtml) {
+      return `<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;line-height:1.02;"><svg viewBox="0 0 20 12" style="width:14px;height:9px;display:block;overflow:visible;margin-bottom:1px;"><polygon points="10,1 18,11 2,11" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round" /></svg><span style="line-height:1.12;">${contentHtml}</span></span>`;
+    }
+    function arcAbove(contentHtml) {
+      return `<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;line-height:1.02;"><svg viewBox="0 0 40 12" style="width:100%;min-width:20px;height:9px;display:block;overflow:visible;margin-bottom:1px;"><path d="M 2,10 Q 20,0 38,10" fill="none" stroke="#0f172a" stroke-width="2.1" stroke-linecap="round" /></svg><span style="line-height:1.12;">${contentHtml}</span></span>`;
+    }
+    function frac(numHtml, denHtml) {
+      return `<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:84%;line-height:1.05;"><span style="border-bottom:1.4px solid #0f172a;padding:0 3px 1px 3px;">${numHtml}</span><span style="padding:1px 3px 0 3px;">${denHtml}</span></span>`;
+    }
+    function eqTop(topText, symText = "=") {
+      return `<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:0.95;"><span style="font-size:9pt;font-family:'B Nazanin','Vazirmatn',serif;font-weight:bold;">${toFa(topText)}</span><span style="font-size:13pt;line-height:0.8;">${symText}</span></span>`;
+    }
+    function longImplies(topHtml, isRed = false) {
+      const colorStyle = isRed ? "color:#dc2626;" : "color:#0f172a;";
+      return `<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px;line-height:1;direction:ltr;"><span style="font-size:9pt;font-family:'B Nazanin','Vazirmatn',serif;font-weight:bold;${colorStyle}padding:0 5px 1px 5px;white-space:nowrap;">${toFa(topHtml)}</span><svg viewBox="0 0 64 10" style="width:100%;min-width:52px;height:10px;display:block;overflow:visible;"><line x1="1" y1="3.4" x2="59" y2="3.4" stroke="#0f172a" stroke-width="1.35" /><line x1="1" y1="6.6" x2="59" y2="6.6" stroke="#0f172a" stroke-width="1.35" /><polyline points="55,1 62,5 55,9" fill="none" stroke="#0f172a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" /></svg></span>`;
+    }
+    function strike(contentHtml) {
+      return `<span style="text-decoration:line-through;text-decoration-thickness:1.6px;text-decoration-color:#dc2626;">${contentHtml}</span>`;
+    }
+    function uVec(x1, y1, x2, y2) {
+      const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
+      return { x: dx / len, y: dy / len };
+    }
+    function smallArc(vx, vy, p1x, p1y, p2x, p2y, r) {
+      const u1 = uVec(vx, vy, p1x, p1y), u2 = uVec(vx, vy, p2x, p2y);
+      const s1x = vx + r * u1.x, s1y = vy + r * u1.y, s2x = vx + r * u2.x, s2y = vy + r * u2.y;
+      const sweep = (u1.x * u2.y - u1.y * u2.x) >= 0 ? 1 : 0;
+      return `M ${s1x.toFixed(1)},${s1y.toFixed(1)} A ${r},${r} 0 0,${sweep} ${s2x.toFixed(1)},${s2y.toFixed(1)}`;
+    }
+    function rightSquare(vx, vy, p1x, p1y, p2x, p2y, d) {
+      const u1 = uVec(vx, vy, p1x, p1y), u2 = uVec(vx, vy, p2x, p2y);
+      const a = { x: vx + d * u1.x, y: vy + d * u1.y };
+      const c = { x: vx + d * u1.x + d * u2.x, y: vy + d * u1.y + d * u2.y };
+      const b = { x: vx + d * u2.x, y: vy + d * u2.y };
+      return `M ${a.x.toFixed(1)},${a.y.toFixed(1)} L ${c.x.toFixed(1)},${c.y.toFixed(1)} L ${b.x.toFixed(1)},${b.y.toFixed(1)}`;
+    }
+    function tickMark(x1, y1, x2, y2, count = 1, tPos = 0.5, len = 4.5) {
+      const mx = x1 + (x2 - x1) * tPos;
+      const my = y1 + (y2 - y1) * tPos;
+      const u = uVec(x1, y1, x2, y2);
+      const nx = -u.y, ny = u.x;
+      let out = "";
+      const offsets = count === 1 ? [0] : [-2.2, 2.2];
+      for (const off of offsets) {
+        const cx = mx + u.x * off, cy = my + u.y * off;
+        out += `<line x1="${(cx - nx * len).toFixed(1)}" y1="${(cy - ny * len).toFixed(1)}" x2="${(cx + nx * len).toFixed(1)}" y2="${(cy + ny * len).toFixed(1)}" class="el-accent" />`;
+      }
+      return out;
+    }
+
+    const theoremsData = [
+      {
+        id: 5,
+        title: "زاویه‌های متقابل به رأس با هم برابرند.",
+        given: `دو خط متقاطع یکدیگر را در نقطه ${mt(v("O"))} قطع کرده‌اند و زاویه‌های ${mt(`${v("Ô")}${n(1)}`)} و ${mt(`${v("Ô")}${n(3)}`)} متقابل به رأس هستند.`,
+        goal: `${mt(`${v("Ô")}${n(1)} ${s("=")} ${v("Ô")}${n(3)}`)}`,
+        figCaption: "شکل ۵: زاویه‌های متقابل به رأس در O",
+        quiz: {
+          q: "هر دو زاویه مجاور روی یک خط راست جمعشان چند درجه است؟",
+          options: ["۹۰ درجه", "۱۸۰ درجه", "۳۶۰ درجه", "بستگی به خط دارد"],
+          correct: 1
+        },
+        renderSvg: function() {
+          const ox = 98, oy = 56, r = 12;
+          return `
+            <svg viewBox="0 0 196 112">
+              <line x1="28" y1="30" x2="168" y2="82" class="el-base" />
+              <line x1="28" y1="82" x2="168" y2="30" class="el-base" />
+              <path id="g-arc1" d="${smallArc(ox, oy, 28, 30, 28, 82, r)}" class="el-accent" />
+              <path id="g-arc3" d="${smallArc(ox, oy, 168, 82, 168, 30, r)}" class="el-accent" />
+              <path id="g-arc2a" d="${smallArc(ox, oy, 168, 30, 28, 30, 10)}" class="el-base" />
+              <path id="g-arc2b" d="${smallArc(ox, oy, 28, 82, 168, 82, 10)}" class="el-base" />
+              <text x="64" y="60" class="lbl-base">O</text>
+              <text x="94" y="38" class="lbl-fa">۱</text>
+              <text x="122" y="60" class="lbl-fa">۲</text>
+              <text x="94" y="83" class="lbl-fa">۳</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — زاویه نیم‌صفحه اول",
+            callout: "زاویه‌های Ô₁ و Ô₂ یک زاویه نیم‌صفحه (۱۸۰°) می‌سازند.",
+            focus: ["g-arc1", "g-arc2a"],
+            text: `${fa("زاویه نیم‌صفحه")} ${mt(`${s("⇒")} ${v("Ô")}${n(1)} ${s("+")} ${v("Ô")}${n(2)} ${s("=")} ${n(180)}${n("°")}`)}`
+          },
+          {
+            label: "مرحله ۲ — زاویه نیم‌صفحه دوم",
+            callout: "زاویه‌های Ô₃ و Ô₂ نیز یک زاویه نیم‌صفحه (۱۸۰°) می‌سازند.",
+            focus: ["g-arc3", "g-arc2b"],
+            text: `${fa("زاویه نیم‌صفحه")} ${mt(`${s("⇒")} ${v("Ô")}${n(3)} ${s("+")} ${v("Ô")}${n(2)} ${s("=")} ${n(180)}${n("°")}`)}`
+          },
+          {
+            label: "مرحله ۳ — نتیجه‌گیری نهایی",
+            callout: "با حذف Ô₂ مشترک از دو تساوی، Ô₁ با Ô₃ برابر می‌شود.",
+            focus: ["g-arc1", "g-arc3"],
+            text: `${mt(`${s("⇒")} ${v("Ô")}${n(1)} ${s("+")} ${strike(`${v("Ô")}${n(2)}`)} ${s("=")} ${v("Ô")}${n(3)} ${s("+")} ${strike(`${v("Ô")}${n(2)}`)} ${s("⇒")} ${v("Ô")}${n(1)} ${s("=")} ${v("Ô")}${n(3)}`)}`
+          }
+        ]
+      },
+      {
+        id: 6,
+        title: `جمع زاویه‌های هر مثلث، برابر ${mt(`${n(180)}${n("°")}`)} است.`,
+        given: `مثلث دلخواه ${mt(triAbove(v("ABC")))} مفروض است.`,
+        goal: `${mt(`${v("Â")} ${s("+")} ${v("B̂")} ${s("+")} ${v("Ĉ")} ${s("=")} ${n(180)}${n("°")}`)}`,
+        figCaption: "شکل ۶: رسم خط d موازی ضلع BC",
+        quiz: {
+          q: "خط کمکی d از کدام رأس و به موازات کدام ضلع رسم می‌شود؟",
+          options: ["از رأس A موازی ضلع BC", "از رأس B موازی ضلع AC", "از رأس C موازی ضلع AB", "از وسط BC موازی AB"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ax = 76, ay = 26, bx = 38, by = 92, cx = 148, cy = 92;
+          return `
+            <svg viewBox="0 0 196 112">
+              <line id="g-line-d" x1="20" y1="26" x2="168" y2="26" class="el-dash" />
+              <polygon id="g-tri" points="${bx},${by} ${cx},${cy} ${ax},${ay}" class="el-base" />
+              <path id="g-ang-a1" d="${smallArc(ax, ay, 20, 26, bx, by, 12)}" class="el-accent" />
+              <path id="g-ang-b" d="${smallArc(bx, by, cx, cy, ax, ay, 12)}" class="el-accent" />
+              <path id="g-ang-a3" d="${smallArc(ax, ay, cx, cy, 168, 26, 12)}" class="el-accent" />
+              <path id="g-ang-c" d="${smallArc(cx, cy, ax, ay, bx, by, 12)}" class="el-accent" />
+              <text x="64" y="18" class="lbl-base">A</text>
+              <text x="148" y="18" class="lbl-base">d</text>
+              <text x="24" y="98" class="lbl-base">B</text>
+              <text x="152" y="98" class="lbl-base">C</text>
+              <text x="54" y="42" class="lbl-fa">۱</text>
+              <text x="77" y="47" class="lbl-fa">۲</text>
+              <text x="102" y="40" class="lbl-fa">۳</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — ترسیم خط کمکی و تبادل داخلی اول",
+            callout: "خط d را از A موازی BC رسم می‌کنیم؛ زاویه‌های متبادل داخلی Â₁ و B̂ برابرند.",
+            focus: ["g-line-d", "g-ang-a1", "g-ang-b"],
+            text: `${fa("موازی")} ${mt(`${v("d")} ${s("∥")} ${v("BC")}`)} ${fa("و مورب")} ${mt(`${v("AB")} ${s("⇒")} ${v("Â")}${n(1)} ${s("=")} ${v("B̂")}`)}`
+          },
+          {
+            label: "مرحله ۲ — تبادل داخلی دوم",
+            callout: "با مورب AC، زاویه‌های متبادل داخلی Â₃ و Ĉ نیز برابرند.",
+            focus: ["g-line-d", "g-ang-a3", "g-ang-c"],
+            text: `${fa("موازی")} ${mt(`${v("d")} ${s("∥")} ${v("BC")}`)} ${fa("و مورب")} ${mt(`${v("AC")} ${s("⇒")} ${v("Â")}${n(3)} ${s("=")} ${v("Ĉ")}`)}`
+          },
+          {
+            label: "مرحله ۳ — جمع زوایای مثلث",
+            callout: "سه زاویه در رأس A روی خط راست جمعشان ۱۸۰° است؛ پس جمع زوایای مثلث هم ۱۸۰° می‌شود.",
+            focus: ["g-tri"],
+            text: `${mt(`${s("⇒")} ${v("Â")} ${s("+")} ${v("B̂")} ${s("+")} ${v("Ĉ")} ${s("=")} ${v("Â")}${n(2)} ${s("+")} ${v("Â")}${n(1)} ${s("+")} ${v("Â")}${n(3)} ${s("=")} ${n(180)}${n("°")}`)}`
+          }
+        ]
+      },
+      {
+        id: 7,
+        title: "اندازه‌ی زاویه‌ی خارجی مثلث، با مجموع دو زاویه‌ی داخلی غیرمجاور آن برابر است.",
+        given: `در مثلث ${mt(triAbove(v("ABC")))}، زاویه خارجی ${mt(`${v("Ĉ")}${n(2)}`)} مجاور زاویه داخلی ${mt(`${v("Ĉ")}${n(1)}`)} است.`,
+        goal: `${mt(`${v("Â")} ${s("+")} ${v("B̂")} ${s("=")} ${v("Ĉ")}${n(2)}`)}`,
+        figCaption: "شکل ۷: زاویه خارجی Ĉ₂ در مثلث ABC",
+        quiz: {
+          q: "زاویه خارجی Ĉ₂ با کدام زاویه داخلی مجاور است؟",
+          options: ["زاویه Â", "زاویه B̂", "زاویه Ĉ₁", "هیچ‌کدام"],
+          correct: 2
+        },
+        renderSvg: function() {
+          const ax = 48, ay = 86, bx = 136, by = 22, cx = 110, cy = 86;
+          return `
+            <svg viewBox="0 0 196 112">
+              <line x1="30" y1="86" x2="162" y2="86" class="el-base" />
+              <line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" class="el-base" />
+              <line x1="${bx}" y1="${by}" x2="${cx}" y2="${cy}" class="el-base" />
+              <path id="g-c1" d="${smallArc(cx, cy, bx, by, ax, ay, 11)}" class="el-base" />
+              <path id="g-c2" d="${smallArc(cx, cy, 162, 86, bx, by, 11)}" class="el-accent" />
+              <text x="34" y="92" class="lbl-base">A</text>
+              <text x="140" y="24" class="lbl-base">B</text>
+              <text x="106" y="102" class="lbl-base">C</text>
+              <text x="93" y="81" class="lbl-fa">۱</text>
+              <text x="124" y="81" class="lbl-fa">۲</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — جمع زاویه‌های داخلی مثلث",
+            callout: "مجموع سه زاویه داخلی مثلث ABC برابر ۱۸۰° است.",
+            focus: ["g-c1"],
+            text: `${fa("مجموع زوایای مثلث")} ${mt(`${s("⇒")} ${v("Â")} ${s("+")} ${v("B̂")} ${s("+")} ${v("Ĉ")}${n(1)} ${s("=")} ${n(180)}${n("°")}`)}`
+          },
+          {
+            label: "مرحله ۲ — زاویه نیم‌صفحه در رأس C",
+            callout: "زاویه‌های Ĉ₁ و Ĉ₂ نیز روی یک خط راست ۱۸۰° هستند.",
+            focus: ["g-c1", "g-c2"],
+            text: `${fa("زاویه نیم‌صفحه")} ${mt(`${s("⇒")} ${v("Ĉ")}${n(1)} ${s("+")} ${v("Ĉ")}${n(2)} ${s("=")} ${n(180)}${n("°")}`)}`
+          },
+          {
+            label: "مرحله ۳ — حذف Ĉ₁ مشترک",
+            callout: "با ساده کردن Ĉ₁ از دو طرف، زاویه خارجی برابر مجموع دو زاویه داخلی غیرمجاور می‌شود.",
+            focus: ["g-c2"],
+            text: `${mt(`${s("⇒")} ${v("Â")} ${s("+")} ${v("B̂")} ${s("+")} ${strike(`${v("Ĉ")}${n(1)}`)} ${s("=")} ${strike(`${v("Ĉ")}${n(1)}`)} ${s("+")} ${v("Ĉ")}${n(2)} ${s("⇒")} ${v("Â")} ${s("+")} ${v("B̂")} ${s("=")} ${v("Ĉ")}${n(2)}`)}`
+          }
+        ]
+      },
+      {
+        id: 8,
+        title: `در شکل مقابل، ثابت کنید ${mt(`${v("B̂")} ${s("=")} ${v("Â")}${n(2)}`)}`,
+        given: `در مثلث قائم‌الزاویه ${mt(triAbove(v("ABC")))} (${mt(`${v("Â")} ${s("=")} ${n(90)}${n("°")}`)} یعنی ${mt(`${v("Â")}${n(1)} ${s("+")} ${v("Â")}${n(2)} ${s("=")} ${n(90)}${n("°")}`)}), ارتفاع ${mt(v("AH"))} بر وتر ${mt(v("BC"))} وارد شده است (${mt(`${v("Ĥ")}${n(1)} ${s("=")} ${n(90)}${n("°")}`)}).`,
+        goal: `${mt(`${v("B̂")} ${s("=")} ${v("Â")}${n(2)}`)}`,
+        figCaption: "شکل ۸: ارتفاع AH در مثلث قائم‌الزاویه ABC",
+        quiz: {
+          q: "در مثلث قائم‌الزاویه ABH، مجموع Â₁ و B̂ چند درجه است؟",
+          options: ["۴۵ درجه", "۹۰ درجه", "۱۸۰ درجه", "۶۰ درجه"],
+          correct: 1
+        },
+        renderSvg: function() {
+          const ax = 76, ay = 26, bx = 36, by = 88, cx = 160, cy = 88, hx = 76, hy = 88;
+          return `
+            <svg viewBox="0 0 196 112">
+              <polygon points="${bx},${by} ${cx},${cy} ${ax},${ay}" class="el-base" />
+              <line id="g-ah" x1="${ax}" y1="${ay}" x2="${hx}" y2="${hy}" class="el-accent" />
+              <path id="g-sq-h" d="${rightSquare(hx, hy, ax, ay, bx, by, 7)}" class="el-base" />
+              <path id="g-a1" d="${smallArc(ax, ay, bx, by, hx, hy, 12)}" class="el-base" />
+              <path id="g-a2" d="${smallArc(ax, ay, hx, hy, cx, cy, 12)}" class="el-accent" />
+              <text x="72" y="18" class="lbl-base">A</text>
+              <text x="22" y="93" class="lbl-base">B</text>
+              <text x="164" y="93" class="lbl-base">C</text>
+              <text x="71" y="102" class="lbl-base">H</text>
+              <text x="64" y="50" class="lbl-fa">۱</text>
+              <text x="86" y="47" class="lbl-fa">۲</text>
+              <text x="65" y="82" class="lbl-fa">۱</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — مکمل بودن Â₁ و B̂ در مثلث ABH",
+            callout: "چون Ĥ₁ = ۹۰° است، دو زاویه حاده Â₁ و B̂ مکمل هم‌اند.",
+            focus: ["g-ah", "g-sq-h", "g-a1"],
+            text: `${fa("مجموع زوایای")} ${mt(`${triAbove(v("ABH"))} ${s("⇒")} ${v("Â")}${n(1)} ${s("+")} ${v("B̂")} ${s("+")} ${eqTop("۹۰°", strike(`${v("Ĥ")}${n(1)}`))} ${s("=")} ${n(180)}${n("°")} ${s("⇒")} ${v("Â")}${n(1)} ${s("+")} ${v("B̂")} ${s("=")} ${n(90)}${n("°")}`)}`
+          },
+          {
+            label: "مرحله ۲ — قائمه بودن زاویه A در مثلث بزرگ",
+            callout: "زاویه کل رأس A نیز ۹۰° است؛ یعنی Â₁ + Â₂ = ۹۰°.",
+            focus: ["g-a1", "g-a2"],
+            text: `${fa("قائمه بودن")} ${mt(`${v("Â")} ${s("⇒")} ${v("Â")}${n(1)} ${s("+")} ${v("Â")}${n(2)} ${s("=")} ${n(90)}${n("°")}`)}`
+          },
+          {
+            label: "مرحله ۳ — برابری B̂ و Â₂",
+            callout: "هر دو زاویه B̂ و Â₂ مکمل زاویه مشترک Â₁ هستند؛ پس با هم برابرند.",
+            focus: ["g-a2"],
+            text: `${mt(`${s("⇒")} ${strike(`${v("Â")}${n(1)}`)} ${s("+")} ${v("B̂")} ${s("=")} ${strike(`${v("Â")}${n(1)}`)} ${s("+")} ${v("Â")}${n(2)} ${s("⇒")} ${v("B̂")} ${s("=")} ${v("Â")}${n(2)}`)}`
+          }
+        ]
+      },
+      {
+        id: 9,
+        title: "میانه‌ی وارد بر قاعده‌ی مثلث متساوی‌الساقین، نیم‌ساز و ارتفاع هم هست.",
+        given: `مثلث ${mt(triAbove(v("ABC")))} متساوی‌الساقین است (${mt(`${v("AB")} ${s("=")} ${v("AC")}`)} و ${mt(v("AM"))} میانه وارد بر قاعده ${mt(v("BC"))} است (${mt(`${v("BM")} ${s("=")} ${v("MC")}`)}).`,
+        goal: `${mt(v("AM"))} نیم‌ساز زاویه ${mt(v("Â"))} (${mt(`${v("Â")}${n(1)} ${s("=")} ${v("Â")}${n(2)}`)}) و ارتفاع وارد بر قاعده ${mt(v("BC"))} (${mt(`${v("M̂")}${n(1)} ${s("=")} ${v("M̂")}${n(2)} ${s("=")} ${n(90)}${n("°")}`)}) است.`,
+        figCaption: "شکل ۹: میانه AM در مثلث متساوی‌الساقین ABC",
+        quiz: {
+          q: "با داشتن سه ضلع برابر در مثلث‌های AMB و AMC، هم‌نهشتی با کدام حالت است؟",
+          options: ["ض ض ض", "ض ز ض", "ز ض ز", "وض"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ax = 98, ay = 14, bx = 64, by = 92, cx = 132, cy = 92, mx = 98, my = 92;
+          return `
+            <svg viewBox="0 0 196 112">
+              <polygon id="g-tri-l" points="${bx},${by} ${mx},${my} ${ax},${ay}" class="el-base" />
+              <polygon id="g-tri-r" points="${mx},${my} ${cx},${cy} ${ax},${ay}" class="el-base" />
+              <line id="g-am" x1="${ax}" y1="${ay}" x2="${mx}" y2="${my}" class="el-accent" />
+              ${tickMark(ax, ay, bx, by, 2, 0.55)}
+              ${tickMark(ax, ay, cx, cy, 2, 0.55)}
+              ${tickMark(bx, by, mx, my, 1, 0.5)}
+              ${tickMark(mx, my, cx, cy, 1, 0.5)}
+              <text x="94" y="10" class="lbl-base">A</text>
+              <text x="50" y="98" class="lbl-base">B</text>
+              <text x="136" y="98" class="lbl-base">C</text>
+              <text x="92" y="106" class="lbl-base">M</text>
+              <text x="89" y="39" class="lbl-fa">۱</text>
+              <text x="103" y="39" class="lbl-fa">۲</text>
+              <text x="88" y="88" class="lbl-fa">۱</text>
+              <text x="104" y="88" class="lbl-fa">۲</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — بررسی شرایط هم‌نهشتی (ض ض ض)",
+            callout: "ضلع مشترک AM، ساق‌های برابر AB و AC، و نیمه‌های برابر قاعده BM و MC را بررسی می‌کنیم.",
+            focus: ["g-am"],
+            text: `${fa("ضلع مشترک")} ${mt(`${v("AM")} ${s("=")} ${v("AM")}`)} ، ${fa("ساق‌ها")} ${mt(`${v("AB")} ${s("=")} ${v("AC")}`)} ، ${fa("میانه")} ${mt(`${v("BM")} ${s("=")} ${v("MC")}`)}`
+          },
+          {
+            label: "مرحله ۲ — حکم هم‌نهشتی دو مثلث",
+            callout: "دو مثلث قائم‌الزاویه/داخلی AMB و AMC به حالت (ض ض ض) هم‌نهشت‌اند.",
+            focus: ["g-tri-l", "g-tri-r"],
+            text: `${mt(`${longImplies("(ض ض ض)", true)} ${triAbove(v("AMB"))} ${s("≅")} ${triAbove(v("AMC"))}`)}`
+          },
+          {
+            label: "مرحله ۳ — نتیجه نیم‌ساز و ارتفاع بودن",
+            callout: "از هم‌نهشتی نتیجه می‌شود Â₁ = Â₂ (نیم‌ساز) و M̂₁ = M̂₂ = ۹۰° (ارتفاع).",
+            focus: ["g-am"],
+            text: `${mt(`${v("Â")}${n(1)} ${s("=")} ${v("Â")}${n(2)}`)} ${fa("و")} ${mt(`${v("M̂")}${n(1)} ${s("=")} ${v("M̂")}${n(2)} ${s("=")} ${n(90)}${n("°")}`)}`
+          }
+        ]
+      },
+      {
+        id: 10,
+        title: "ارتفاع وارد بر قاعده‌ی مثلث متساوی‌الساقین، نیم‌ساز و میانه هم هست.",
+        given: `مثلث ${mt(triAbove(v("ABC")))} متساوی‌الساقین است (${mt(`${v("AB")} ${s("=")} ${v("AC")}`)} و ${mt(v("AH"))} ارتفاع وارد بر قاعده ${mt(v("BC"))} است (${mt(`${v("Ĥ")}${n(1)} ${s("=")} ${v("Ĥ")}${n(2)} ${s("=")} ${n(90)}${n("°")}`)}).`,
+        goal: `${mt(v("AH"))} نیم‌ساز زاویه ${mt(v("Â"))} (${mt(`${v("Â")}${n(1)} ${s("=")} ${v("Â")}${n(2)}`)}) و میانه وارد بر قاعده ${mt(v("BC"))} (${mt(`${v("BH")} ${s("=")} ${v("HC")}`)}) است.`,
+        figCaption: "شکل ۱۰: ارتفاع AH در مثلث متساوی‌الساقین ABC",
+        quiz: {
+          q: "در دو مثلث قائم‌الزاویه AHB و AHC، وتر AB با وتر AC برابر و ضلع AH مشترک است؛ حالت هم‌نهشتی چیست؟",
+          options: ["وض", "ض ض ض", "ز ض ز", "ز ز ض"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ax = 98, ay = 14, bx = 64, by = 92, cx = 132, cy = 92, hx = 98, hy = 92;
+          return `
+            <svg viewBox="0 0 196 112">
+              <polygon id="g-tri-l" points="${bx},${by} ${hx},${hy} ${ax},${ay}" class="el-base" />
+              <polygon id="g-tri-r" points="${hx},${hy} ${cx},${cy} ${ax},${ay}" class="el-base" />
+              <line id="g-ah" x1="${ax}" y1="${ay}" x2="${hx}" y2="${hy}" class="el-accent" />
+              <path id="g-sq" d="${rightSquare(hx, hy, ax, ay, bx, by, 6)}" class="el-base" />
+              ${tickMark(ax, ay, bx, by, 2, 0.55)}
+              ${tickMark(ax, ay, cx, cy, 2, 0.55)}
+              <text x="94" y="10" class="lbl-base">A</text>
+              <text x="50" y="98" class="lbl-base">B</text>
+              <text x="136" y="98" class="lbl-base">C</text>
+              <text x="92" y="106" class="lbl-base">H</text>
+              <text x="89" y="39" class="lbl-fa">۱</text>
+              <text x="103" y="39" class="lbl-fa">۲</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — بررسی شرایط (وض)",
+            callout: "وترهای AB و AC برابرند، ضلع AH مشترک است و زاویه قائمه در H داریم.",
+            focus: ["g-ah", "g-sq"],
+            text: `${fa("ضلع مشترک")} ${mt(`${v("AH")} ${s("=")} ${v("AH")}`)} ، ${fa("وترها")} ${mt(`${v("AB")} ${s("=")} ${v("AC")}`)} ، ${fa("قائمه")} ${mt(`${v("Ĥ")}${n(1)} ${s("=")} ${v("Ĥ")}${n(2)} ${s("=")} ${n(90)}${n("°")}`)}`
+          },
+          {
+            label: "مرحله ۲ — هم‌نهشتی مثلث‌های AHB و AHC",
+            callout: "به حالت (وض) دو مثلث AHB و AHC هم‌نهشت‌اند.",
+            focus: ["g-tri-l", "g-tri-r"],
+            text: `${mt(`${longImplies("(وض)", true)} ${triAbove(v("AHB"))} ${s("≅")} ${triAbove(v("AHC"))}`)}`
+          },
+          {
+            label: "مرحله ۳ — نتیجه نیم‌ساز و میانه بودن",
+            callout: "از هم‌نهشتی نتیجه می‌شود Â₁ = Â₂ (نیم‌ساز) و BH = HC (میانه).",
+            focus: ["g-ah"],
+            text: `${mt(`${v("Â")}${n(1)} ${s("=")} ${v("Â")}${n(2)}`)} ${fa("و")} ${mt(`${v("BH")} ${s("=")} ${v("HC")}`)}`
+          }
+        ]
+      },
+      {
+        id: 11,
+        title: "نیم‌ساز وارد بر قاعده‌ی مثلث متساوی‌الساقین، میانه و ارتفاع هم هست.",
+        given: `مثلث ${mt(triAbove(v("ABC")))} متساوی‌الساقین است (${mt(`${v("AB")} ${s("=")} ${v("AC")}`)} و ${mt(v("AD"))} نیم‌ساز زاویه رأس ${mt(v("Â"))} است (${mt(`${v("Â")}${n(1)} ${s("=")} ${v("Â")}${n(2)}`)}) که قاعده ${mt(v("BC"))} را در ${mt(v("D"))} قطع می‌کند.`,
+        goal: `${mt(v("AD"))} میانه است (${mt(`${v("BD")} ${s("=")} ${v("DC")}`)}) و ${mt(v("AD"))} ارتفاع است (${mt(`${v("D̂")}${n(1)} ${s("=")} ${v("D̂")}${n(2)} ${s("=")} ${n(90)}${n("°")}`)}).`,
+        figCaption: "شکل ۱۱: نیم‌ساز AD در مثلث متساوی‌الساقین ABC",
+        quiz: {
+          q: "در مثلث‌های ADB و ADC، چه حالت هم‌نهشتی برقرار است؟",
+          options: ["ض ز ض", "ض ض ض", "وض", "ز ز ض"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ax = 98, ay = 14, bx = 64, by = 92, cx = 132, cy = 92, dx = 98, dy = 92;
+          return `
+            <svg viewBox="0 0 196 112">
+              <polygon id="g-tri-l" points="${bx},${by} ${dx},${dy} ${ax},${ay}" class="el-base" />
+              <polygon id="g-tri-r" points="${dx},${dy} ${cx},${cy} ${ax},${ay}" class="el-base" />
+              <line id="g-ad" x1="${ax}" y1="${ay}" x2="${dx}" y2="${dy}" class="el-accent" />
+              ${tickMark(ax, ay, bx, by, 2, 0.55)}
+              ${tickMark(ax, ay, cx, cy, 2, 0.55)}
+              <text x="94" y="10" class="lbl-base">A</text>
+              <text x="50" y="98" class="lbl-base">B</text>
+              <text x="136" y="98" class="lbl-base">C</text>
+              <text x="92" y="106" class="lbl-base">D</text>
+              <text x="89" y="39" class="lbl-fa">۱</text>
+              <text x="103" y="39" class="lbl-fa">۲</text>
+              <text x="88" y="88" class="lbl-fa">۱</text>
+              <text x="104" y="88" class="lbl-fa">۲</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — بررسی شرایط (ض ز ض)",
+            callout: "ضلع AD مشترک است، AB = AC و زاویه بین آن‌ها Â₁ = Â₂ برابر است.",
+            focus: ["g-ad"],
+            text: `${fa("ضلع مشترک")} ${mt(`${v("AD")} ${s("=")} ${v("AD")}`)} ، ${fa("ساق‌ها")} ${mt(`${v("AB")} ${s("=")} ${v("AC")}`)} ، ${fa("نیم‌ساز")} ${mt(`${v("Â")}${n(1)} ${s("=")} ${v("Â")}${n(2)}`)}`
+          },
+          {
+            label: "مرحله ۲ — هم‌نهشتی مثلث‌های ADB و ADC",
+            callout: "به حالت (ض ز ض) دو مثلث ADB و ADC هم‌نهشت‌اند.",
+            focus: ["g-tri-l", "g-tri-r"],
+            text: `${mt(`${longImplies("(ض ز ض)", true)} ${triAbove(v("ADB"))} ${s("≅")} ${triAbove(v("ADC"))}`)}`
+          },
+          {
+            label: "مرحله ۳ — نتیجه میانه و ارتفاع بودن",
+            callout: "از هم‌نهشتی نتیجه می‌شود BD = DC (میانه) و D̂₁ = D̂₂ = ۹۰° (ارتفاع).",
+            focus: ["g-ad"],
+            text: `${mt(`${v("BD")} ${s("=")} ${v("DC")}`)} ${fa("و")} ${mt(`${v("D̂")}${n(1)} ${s("=")} ${v("D̂")}${n(2)} ${s("=")} ${n(90)}${n("°")}`)}`
+          }
+        ]
+      },
+      {
+        id: 12,
+        title: "در هر مثلث متساوی‌الساقین، زاویه‌های مجاور به قاعده با هم برابرند.",
+        given: `مثلث ${mt(triAbove(v("ABC")))} متساوی‌الساقین است (${mt(`${v("AB")} ${s("=")} ${v("AC")}`)} و زاویه‌های ${mt(v("B̂"))} و ${mt(v("Ĉ"))} مجاور به قاعده ${mt(v("BC"))} هستند.`,
+        goal: `${mt(`${v("B̂")} ${s("=")} ${v("Ĉ")}`)}`,
+        figCaption: "شکل ۱۲: رسم میانه AM بر قاعده مثلث متساوی‌الساقین",
+        quiz: {
+          q: "برای اثبات برابری B̂ و Ĉ در مثلث متساوی‌الساقین، چه خط کمکی رسم می‌کنیم؟",
+          options: ["میانه AM وارد بر قاعده", "عمودمنصف ساق AB", "موازی BC از وسط AM", "هیچ خطی لازم نیست"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ax = 98, ay = 14, bx = 64, by = 92, cx = 132, cy = 92, mx = 98, my = 92;
+          return `
+            <svg viewBox="0 0 196 112">
+              <polygon id="g-tri-l" points="${bx},${by} ${mx},${my} ${ax},${ay}" class="el-base" />
+              <polygon id="g-tri-r" points="${mx},${my} ${cx},${cy} ${ax},${ay}" class="el-base" />
+              <line id="g-am" x1="${ax}" y1="${ay}" x2="${mx}" y2="${my}" class="el-accent" />
+              ${tickMark(ax, ay, bx, by, 2, 0.55)}
+              ${tickMark(ax, ay, cx, cy, 2, 0.55)}
+              ${tickMark(bx, by, mx, my, 1, 0.5)}
+              ${tickMark(mx, my, cx, cy, 1, 0.5)}
+              <text x="94" y="10" class="lbl-base">A</text>
+              <text x="50" y="98" class="lbl-base">B</text>
+              <text x="136" y="98" class="lbl-base">C</text>
+              <text x="92" y="106" class="lbl-base">M</text>
+              <text x="72" y="88" class="lbl-fa">؟</text>
+              <text x="118" y="88" class="lbl-fa">؟</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — ترسیم میانه AM و بررسی سه ضلع",
+            callout: "میانه AM را رسم می‌کنیم؛ AM مشترک، AB = AC و BM = MC است.",
+            focus: ["g-am"],
+            text: `${fa("ضلع مشترک")} ${mt(`${v("AM")} ${s("=")} ${v("AM")}`)} ، ${fa("ساق‌ها")} ${mt(`${v("AB")} ${s("=")} ${v("AC")}`)} ، ${fa("میانه")} ${mt(`${v("BM")} ${s("=")} ${v("MC")}`)}`
+          },
+          {
+            label: "مرحله ۲ — هم‌نهشتی به حالت (ض ض ض)",
+            callout: "مثلث‌های AMB و AMC به حالت (ض ض ض) هم‌نهشت‌اند.",
+            focus: ["g-tri-l", "g-tri-r"],
+            text: `${mt(`${longImplies("(ض ض ض)", true)} ${triAbove(v("AMB"))} ${s("≅")} ${triAbove(v("AMC"))}`)}`
+          },
+          {
+            label: "مرحله ۳ — برابری زاویه‌های مجاور قاعده",
+            callout: "زاویه‌های نظیر B̂ و Ĉ در دو مثلث هم‌نهشت با هم برابرند.",
+            focus: ["g-tri-l", "g-tri-r"],
+            text: `${mt(`${triAbove(v("AMB"))} ${s("≅")} ${triAbove(v("AMC"))} ${s("⇒")} ${v("B̂")} ${s("=")} ${v("Ĉ")}`)}`
+          }
+        ]
+      },
+      {
+        id: 13,
+        title: "مثلثی که دو زاویه‌ی برابر دارد، متساوی‌الساقین است.",
+        given: `در مثلث ${mt(triAbove(v("ABC")))} دو زاویه ${mt(v("B̂"))} و ${mt(v("Ĉ"))} با هم برابرند (${mt(`${v("B̂")} ${s("=")} ${v("Ĉ")}`)}).`,
+        goal: `مثلث ${mt(triAbove(v("ABC")))} متساوی‌الساقین است (${mt(`${v("AB")} ${s("=")} ${v("AC")}`)}).`,
+        figCaption: "شکل ۱۳: رسم نیم‌ساز AD در مثلث ABC",
+        quiz: {
+          q: "در اثبات این قضیه، نیم‌ساز کدام زاویه رسم می‌شود؟",
+          options: ["نیم‌ساز زاویه Â", "نیم‌ساز زاویه B̂", "نیم‌ساز زاویه Ĉ", "هیچ‌کدام"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ax = 98, ay = 14, bx = 64, by = 92, cx = 132, cy = 92, dx = 98, dy = 92;
+          return `
+            <svg viewBox="0 0 196 112">
+              <polygon id="g-tri-l" points="${bx},${by} ${dx},${dy} ${ax},${ay}" class="el-base" />
+              <polygon id="g-tri-r" points="${dx},${dy} ${cx},${cy} ${ax},${ay}" class="el-base" />
+              <line id="g-ad" x1="${ax}" y1="${ay}" x2="${dx}" y2="${dy}" class="el-accent" />
+              <text x="94" y="10" class="lbl-base">A</text>
+              <text x="50" y="98" class="lbl-base">B</text>
+              <text x="136" y="98" class="lbl-base">C</text>
+              <text x="92" y="106" class="lbl-base">D</text>
+              <text x="89" y="39" class="lbl-fa">۱</text>
+              <text x="103" y="39" class="lbl-fa">۲</text>
+              <text x="88" y="88" class="lbl-fa">۱</text>
+              <text x="104" y="88" class="lbl-fa">۲</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — برابری زاویه سوم در دو مثلث",
+            callout: "چون B̂ = Ĉ و Â₁ = Â₂ است، از جمع زوایای مثلث نتیجه می‌شود D̂₁ = D̂₂.",
+            focus: ["g-ad"],
+            text: `${mt(`${v("B̂")} ${s("=")} ${v("Ĉ")}`)} ${fa("و")} ${mt(`${v("Â")}${n(1)} ${s("=")} ${v("Â")}${n(2)} ${s("⇒")} ${v("D̂")}${n(1)} ${s("=")} ${v("D̂")}${n(2)}`)}`
+          },
+          {
+            label: "مرحله ۲ — هم‌نهشتی به حالت (ز ض ز)",
+            callout: "ضلع مشترک AD بین دو زاویه برابر Â₁,D̂₁ و Â₂,D̂₂ قرار دارد؛ پس (ز ض ز) برقرار است.",
+            focus: ["g-tri-l", "g-tri-r"],
+            text: `${mt(`${longImplies("(ز ض ز)", true)} ${triAbove(v("ADB"))} ${s("≅")} ${triAbove(v("ADC"))}`)}`
+          },
+          {
+            label: "مرحله ۳ — نتیجه متساوی‌الساقین بودن",
+            callout: "از هم‌نهشتی نتیجه می‌شود AB = AC و مثلث ABC متساوی‌الساقین است.",
+            focus: ["g-tri-l", "g-tri-r"],
+            text: `${mt(`${triAbove(v("ADB"))} ${s("≅")} ${triAbove(v("ADC"))} ${s("⇒")} ${v("AB")} ${s("=")} ${v("AC")}`)}`
+          }
+        ]
+      },
+      {
+        id: 14,
+        title: "هر نقطه روی عمودمنصف یک پاره‌خط، از دو سر آن به یک فاصله است.",
+        given: `نقطه‌ی ${mt(v("P"))} یک نقطه‌ی دلخواه روی خط ${mt(v("d"))} (عمودمنصف پاره‌خط ${mt(v("AB"))})، است.`,
+        goal: `فاصله ${mt(v("P"))} از سر ${mt(v("A"))} برابر است با فاصله ${mt(v("P"))} از سر ${mt(v("B"))} (${mt(`${v("AP")} ${s("=")} ${v("BP")}`)}).`,
+        figCaption: "شکل ۱۴: نقطه P روی عمودمنصف d",
+        quiz: {
+          q: "ترتیب دو شرط خط عمودمنصف d روی پاره‌خط AB چیست؟",
+          options: ["d عمود بر AB و d منصف AB", "فقط d منصف AB", "فقط d عمود بر AB", "d موازی AB"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ax = 58, ay = 86, hx = 98, hy = 86, bx = 138, by = 86, px = 98, py = 24;
+          return `
+            <svg viewBox="0 0 196 112">
+              <line id="g-d" x1="98" y1="8" x2="98" y2="100" class="el-accent" />
+              <line id="g-ab" x1="50" y1="86" x2="146" y2="86" class="el-base" />
+              <line id="g-ap" x1="${px}" y1="${py}" x2="${ax}" y2="${ay}" class="el-dash" />
+              <line id="g-bp" x1="${px}" y1="${py}" x2="${bx}" y2="${by}" class="el-dash" />
+              <path id="g-sq" d="${rightSquare(hx, hy, px, py, ax, ay, 6)}" class="el-base" />
+              ${tickMark(ax, ay, hx, hy, 1, 0.5)}
+              ${tickMark(hx, hy, bx, by, 1, 0.5)}
+              <text x="87" y="14" class="lbl-base">d</text>
+              <text x="103" y="25" class="lbl-base">P</text>
+              <text x="40" y="90" class="lbl-base">A</text>
+              <text x="148" y="90" class="lbl-base">B</text>
+              <text x="88" y="102" class="lbl-base">H</text>
+              <text x="88" y="81" class="lbl-fa">۱</text>
+              <text x="104" y="81" class="lbl-fa">۲</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — شرط اول: d عمود بر AB",
+            callout: "ابتدا عمود بودن d بر AB را می‌نویسیم که زوایای قائمه Ĥ₁ و Ĥ₂ را می‌دهد.",
+            focus: ["g-d", "g-sq"],
+            text: `${mt(v("d"))} ${fa("عمود بر")} ${mt(`${v("AB")} ${s("⇒")} ${v("Ĥ")}${n(1)} ${eqTop("۹۰°")} ${v("Ĥ")}${n(2)}`)}`
+          },
+          {
+            label: "مرحله ۲ — شرط دوم: d منصف AB و ضلع مشترک",
+            callout: "سپس منصف بودن d (یعنی AH = BH) و ضلع مشترک PH را در نظر می‌گیریم.",
+            focus: ["g-ab", "g-d"],
+            text: `${mt(v("d"))} ${fa("منصف")} ${mt(`${v("AB")} ${s("⇒")} ${v("AH")} ${s("=")} ${v("BH")}`)} ${fa("و ضلع مشترک")} ${mt(`${v("PH")} ${s("=")} ${v("PH")}`)}`
+          },
+          {
+            label: "مرحله ۳ — هم‌نهشتی و برابری فاصله‌ها",
+            callout: "مثلث‌های PHA و PHB هم‌نهشت‌اند؛ پس AP = BP.",
+            focus: ["g-ap", "g-bp"],
+            text: `${mt(`${longImplies("(ض ز ض)", true)} ${triAbove(v("PHA"))} ${s("≅")} ${triAbove(v("PHB"))} ${s("⇒")} ${v("AP")} ${s("=")} ${v("BP")}`)}`
+          }
+        ]
+      },
+      {
+        id: 15,
+        title: "اگر نقطه‌ای از دو سر پاره‌خط به یک فاصله باشد، روی عمودمنصف آن پاره‌خط قرار دارد.",
+        given: `نقطه‌ی ${mt(v("P"))} از دو سر پاره‌خط ${mt(v("AB"))} به یک فاصله است (${mt(`${v("AP")} ${s("=")} ${v("BP")}`)}). از ${mt(v("P"))} بر ${mt(v("AB"))} عمود کرده، پای ارتفاع را ${mt(v("H"))} می‌نامیم.`,
+        goal: `امتداد ${mt(v("PH"))} منصف ${mt(v("AB"))} است (${mt(`${v("AH")} ${s("=")} ${v("BH")}`)}).`,
+        figCaption: "شکل ۱۵: نقطه P به فاصله مساوی از A و B",
+        quiz: {
+          q: "در دو مثلث قائم‌الزاویه PHA و PHB، وترهای AP و BP برابر و ضلع PH مشترک است؛ حالت هم‌نهشتی چیست؟",
+          options: ["وض", "ض ز ض", "ز ض ز", "ز ز ض"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ax = 58, ay = 86, hx = 98, hy = 86, bx = 138, by = 86, px = 98, py = 24;
+          return `
+            <svg viewBox="0 0 196 112">
+              <line id="g-ph" x1="98" y1="14" x2="98" y2="100" class="el-accent" />
+              <line id="g-ab" x1="50" y1="86" x2="146" y2="86" class="el-base" />
+              <line id="g-ap" x1="${px}" y1="${py}" x2="${ax}" y2="${ay}" class="el-dash" />
+              <line id="g-bp" x1="${px}" y1="${py}" x2="${bx}" y2="${by}" class="el-dash" />
+              <path id="g-sq" d="${rightSquare(hx, hy, px, py, ax, ay, 6)}" class="el-base" />
+              ${tickMark(px, py, ax, ay, 1, 0.5)}
+              ${tickMark(px, py, bx, by, 1, 0.5)}
+              <text x="103" y="25" class="lbl-base">P</text>
+              <text x="40" y="90" class="lbl-base">A</text>
+              <text x="148" y="90" class="lbl-base">B</text>
+              <text x="88" y="102" class="lbl-base">H</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — بررسی شرایط (وض)",
+            callout: "PH عمود بر AB است، فاصله‌ها AP = BP برابرند و PH ضلع مشترک است.",
+            focus: ["g-ph", "g-sq"],
+            text: `${mt(`${v("Ĥ")}${n(1)} ${eqTop("۹۰°")} ${v("Ĥ")}${n(2)}`)} ، ${mt(`${v("AP")} ${s("=")} ${v("BP")}`)} ، ${mt(`${v("PH")} ${s("=")} ${v("PH")}`)}`
+          },
+          {
+            label: "مرحله ۲ — هم‌نهشتی مثلث‌های PHA و PHB",
+            callout: "به حالت (وض) دو مثلث قائم‌الزاویه PHA و PHB هم‌نهشت‌اند.",
+            focus: ["g-ap", "g-bp"],
+            text: `${mt(`${longImplies("(وض)", true)} ${triAbove(v("PHA"))} ${s("≅")} ${triAbove(v("PHB"))}`)}`
+          },
+          {
+            label: "مرحله ۳ — نتیجه منصف بودن امتداد PH",
+            callout: "از هم‌نهشتی نتیجه می‌شود AH = BH؛ پس امتداد PH منصف AB است.",
+            focus: ["g-ab"],
+            text: `${mt(`${triAbove(v("PHA"))} ${s("≅")} ${triAbove(v("PHB"))} ${s("⇒")} ${v("AH")} ${s("=")} ${v("BH")}`)}`
+          }
+        ]
+      },
+      {
+        id: 16,
+        title: "هر نقطه روی نیم‌ساز یک زاویه، از دو ضلع زاویه، به یک فاصله است.",
+        given: `نقطه‌ی ${mt(v("P"))} یک نقطه‌ی دلخواه روی نیم‌ساز ${mt(v("Â"))} است (${mt(`${v("Â")}${n(1)} ${s("=")} ${v("Â")}${n(2)}`)}) و ${mt(v("PH"))} و ${mt(`${v("PH")}${s("′")}`)} بر دو ضلع زاویه عمودند (${mt(`${v("Ĥ")} ${s("=")} ${v("Ĥ")}${s("′")} ${s("=")} ${n(90)}${n("°")}`)}).`,
+        goal: `فاصله ${mt(v("P"))} از ضلع اول برابر است با فاصله ${mt(v("P"))} از ضلع دوم (${mt(`${v("PH")} ${s("=")} ${v("PH")}${s("′")}`)}).`,
+        figCaption: "شکل ۱۶: نقطه P روی نیم‌ساز زاویه Â",
+        quiz: {
+          q: "در مثلث‌های PHA و PH'A، چه حالت هم‌نهشتی به کار می‌رود؟",
+          options: ["وز", "ض ض ض", "ض ز ض", "وض"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ax = 98, ay = 14, px = 98, py = 74, hx = 74, hy = 65, h2x = 122, h2y = 65;
+          return `
+            <svg viewBox="0 0 196 112">
+              <line x1="${ax}" y1="${ay}" x2="54" y2="96" class="el-base" />
+              <line x1="${ax}" y1="${ay}" x2="142" y2="96" class="el-base" />
+              <line id="g-bis" x1="${ax}" y1="${ay}" x2="98" y2="100" class="el-accent" />
+              <line id="g-d1" x1="${px}" y1="${py}" x2="${hx}" y2="${hy}" class="el-dash" />
+              <line id="g-d2" x1="${px}" y1="${py}" x2="${h2x}" y2="${h2y}" class="el-dash" />
+              <path id="g-sq1" d="${rightSquare(hx, hy, px, py, ax, ay, 5.5)}" class="el-base" />
+              <path id="g-sq2" d="${rightSquare(h2x, h2y, px, py, ax, ay, 5.5)}" class="el-base" />
+              <text x="94" y="10" class="lbl-base">A</text>
+              <text x="58" y="64" class="lbl-base">H</text>
+              <text x="126" y="64" class="lbl-base">H'</text>
+              <text x="94" y="88" class="lbl-base">P</text>
+              <text x="89" y="34" class="lbl-fa">۱</text>
+              <text x="103" y="34" class="lbl-fa">۲</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — بررسی شرایط (وز)",
+            callout: "زاویه‌های قائم Ĥ و Ĥ'، زاویه‌های برابر Â₁ و Â₂ و وتر مشترک AP را داریم.",
+            focus: ["g-bis", "g-sq1", "g-sq2"],
+            text: `${mt(`${v("Â")}${n(1)} ${s("=")} ${v("Â")}${n(2)}`)} ، ${mt(`${v("Ĥ")} ${eqTop("۹۰°")} ${v("Ĥ")}${s("′")}`)} ، ${mt(`${v("AP")} ${s("=")} ${v("AP")}`)}`
+          },
+          {
+            label: "مرحله ۲ — هم‌نهشتی مثلث‌های PHA و PH'A",
+            callout: "به حالت (وز) دو مثلث قائم‌الزاویه هم‌نهشت‌اند.",
+            focus: ["g-d1", "g-d2"],
+            text: `${mt(`${longImplies("(وز)", true)} ${triAbove(v("PHA"))} ${s("≅")} ${triAbove(`${v("PH")}${s("′")}${v("A")}`)}`)}`
+          },
+          {
+            label: "مرحله ۳ — برابری فاصله‌ها از دو ضلع",
+            callout: "از هم‌نهشتی نتیجه می‌شود PH = PH'؛ یعنی فاصله P از دو ضلع برابر است.",
+            focus: ["g-d1", "g-d2"],
+            text: `${mt(`${triAbove(v("PHA"))} ${s("≅")} ${triAbove(`${v("PH")}${s("′")}${v("A")}`)} ${s("⇒")} ${v("PH")} ${s("=")} ${v("PH")}${s("′")}`)}`
+          }
+        ]
+      },
+      {
+        id: 17,
+        title: "اگر نقطه‌ای از دو ضلع زاویه، به یک فاصله باشد، روی نیم‌ساز آن زاویه قرار دارد.",
+        given: `نقطه‌ی ${mt(v("P"))} از دو ضلع ${mt(v("Â"))} به یک فاصله است (${mt(`${v("PH")} ${s("=")} ${v("PH")}${s("′")}`)} و ${mt(`${v("Ĥ")} ${s("=")} ${v("Ĥ")}${s("′")} ${s("=")} ${n(90)}${n("°")}`)}). از ${mt(v("P"))} به رأس ${mt(v("A"))} وصل می‌کنیم.`,
+        goal: `امتداد ${mt(v("AP"))}، نیم‌ساز ${mt(v("Â"))} است (${mt(`${v("Â")}${n(1)} ${s("=")} ${v("Â")}${n(2)}`)}).`,
+        figCaption: "شکل ۱۷: نقطه P به فاصله مساوی از دو ضلع زاویه Â",
+        quiz: {
+          q: "در مثلث‌های قائم‌الزاویه PHA و PH'A، چه حالت هم‌نهشتی سبب برابری Â₁ و Â₂ می‌شود؟",
+          options: ["وض", "ض ز ض", "ز ض ز", "ض ض ض"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ax = 98, ay = 14, px = 98, py = 74, hx = 74, hy = 65, h2x = 122, h2y = 65;
+          return `
+            <svg viewBox="0 0 196 112">
+              <line x1="${ax}" y1="${ay}" x2="54" y2="96" class="el-base" />
+              <line x1="${ax}" y1="${ay}" x2="142" y2="96" class="el-base" />
+              <line id="g-bis" x1="${ax}" y1="${ay}" x2="98" y2="100" class="el-accent" />
+              <line id="g-d1" x1="${px}" y1="${py}" x2="${hx}" y2="${hy}" class="el-dash" />
+              <line id="g-d2" x1="${px}" y1="${py}" x2="${h2x}" y2="${h2y}" class="el-dash" />
+              <path id="g-sq1" d="${rightSquare(hx, hy, px, py, ax, ay, 5.5)}" class="el-base" />
+              <path id="g-sq2" d="${rightSquare(h2x, h2y, px, py, ax, ay, 5.5)}" class="el-base" />
+              ${tickMark(px, py, hx, hy, 1, 0.5)}
+              ${tickMark(px, py, h2x, h2y, 1, 0.5)}
+              <text x="94" y="10" class="lbl-base">A</text>
+              <text x="58" y="64" class="lbl-base">H</text>
+              <text x="126" y="64" class="lbl-base">H'</text>
+              <text x="94" y="88" class="lbl-base">P</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — بررسی شرایط (وض)",
+            callout: "زاویه‌های قائم Ĥ و Ĥ'، فاصله‌های برابر PH و PH' و وتر مشترک AP را داریم.",
+            focus: ["g-d1", "g-d2", "g-bis"],
+            text: `${mt(`${v("Ĥ")} ${eqTop("۹۰°")} ${v("Ĥ")}${s("′")}`)} ، ${mt(`${v("PH")} ${s("=")} ${v("PH")}${s("′")}`)} ، ${mt(`${v("AP")} ${s("=")} ${v("AP")}`)}`
+          },
+          {
+            label: "مرحله ۲ — هم‌نهشتی دو مثلث",
+            callout: "به حالت (وض) مثلث‌های PHA و PH'A هم‌نهشت‌اند.",
+            focus: ["g-sq1", "g-sq2"],
+            text: `${mt(`${longImplies("(وض)", true)} ${triAbove(v("PHA"))} ${s("≅")} ${triAbove(`${v("PH")}${s("′")}${v("A")}`)}`)}`
+          },
+          {
+            label: "مرحله ۳ — نتیجه نیم‌ساز بودن AP",
+            callout: "از هم‌نهشتی نتیجه می‌شود Â₁ = Â₂؛ پس امتداد AP نیم‌ساز زاویه Â است.",
+            focus: ["g-bis"],
+            text: `${mt(`${triAbove(v("PHA"))} ${s("≅")} ${triAbove(`${v("PH")}${s("′")}${v("A")}`)} ${s("⇒")} ${v("Â")}${n(1)} ${s("=")} ${v("Â")}${n(2)}`)}`
+          }
+        ]
+      },
+      {
+        id: 18,
+        title: "در هر مثلث متساوی‌الساقین، فاصله‌ی هر نقطه‌ی دلخواه روی نیم‌ساز زاویه‌ی رأس، از دو سر قاعده، برابر است.",
+        given: `در مثلث متساوی‌الساقین ${mt(triAbove(v("ABC")))} (${mt(`${v("AB")} ${s("=")} ${v("AC")}`)}، نقطه‌ی ${mt(v("P"))} روی نیم‌ساز ${mt(v("Â"))} (زاویه‌ی رأس) قرار دارد (${mt(`${v("Â")}${n(1)} ${s("=")} ${v("Â")}${n(2)}`)}).`,
+        goal: `فاصله ${mt(v("P"))} از سر قاعده ${mt(v("B"))} برابر است با فاصله ${mt(v("P"))} از سر قاعده ${mt(v("C"))} (${mt(`${v("BP")} ${s("=")} ${v("CP")}`)} و مثلث ${mt(triAbove(v("BPC")))} متساوی‌الساقین است).`,
+        figCaption: "شکل ۱۸: نقطه P روی نیم‌ساز زاویه رأس مثلث ABC",
+        quiz: {
+          q: "در مثلث‌های APB و APC، ضلع مشترک کدام است؟",
+          options: ["ضلع AP", "ضلع BP", "ضلع CP", "ضلع BC"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ax = 98, ay = 14, bx = 64, by = 92, cx = 132, cy = 92, px = 98, py = 64;
+          return `
+            <svg viewBox="0 0 196 112">
+              <polygon id="g-tri-l" points="${bx},${by} ${px},${py} ${ax},${ay}" class="el-base" />
+              <polygon id="g-tri-r" points="${px},${py} ${cx},${cy} ${ax},${ay}" class="el-base" />
+              <line id="g-ap" x1="${ax}" y1="${ay}" x2="${px}" y2="${py}" class="el-accent" />
+              <line id="g-bp" x1="${px}" y1="${py}" x2="${bx}" y2="${by}" class="el-dash" />
+              <line id="g-cp" x1="${px}" y1="${py}" x2="${cx}" y2="${cy}" class="el-dash" />
+              ${tickMark(ax, ay, bx, by, 2, 0.5)}
+              ${tickMark(ax, ay, cx, cy, 2, 0.5)}
+              <text x="94" y="10" class="lbl-base">A</text>
+              <text x="50" y="98" class="lbl-base">B</text>
+              <text x="136" y="98" class="lbl-base">C</text>
+              <text x="94" y="60" class="lbl-base">P</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — بررسی شرایط (ض ز ض)",
+            callout: "ساق‌های AB و AC برابر، زاویه نیم‌ساز Â₁ = Â₂ برابر و ضلع AP مشترک است.",
+            focus: ["g-ap"],
+            text: `${mt(`${v("AB")} ${s("=")} ${v("AC")}`)} ، ${mt(`${v("Â")}${n(1)} ${s("=")} ${v("Â")}${n(2)}`)} ، ${mt(`${v("AP")} ${s("=")} ${v("AP")}`)}`
+          },
+          {
+            label: "مرحله ۲ — هم‌نهشتی مثلث‌های APB و APC",
+            callout: "به حالت (ض ز ض) دو مثلث APB و APC هم‌نهشت‌اند.",
+            focus: ["g-tri-l", "g-tri-r"],
+            text: `${mt(`${longImplies("(ض ز ض)", true)} ${triAbove(v("APB"))} ${s("≅")} ${triAbove(v("APC"))}`)}`
+          },
+          {
+            label: "مرحله ۳ — برابری فاصله‌ها تا سرهای قاعده",
+            callout: "از هم‌نهشتی نتیجه می‌شود BP = CP؛ پس مثلث BPC متساوی‌الساقین است.",
+            focus: ["g-bp", "g-cp"],
+            text: `${mt(`${triAbove(v("APB"))} ${s("≅")} ${triAbove(v("APC"))} ${s("⇒")} ${v("BP")} ${s("=")} ${v("CP")}`)}`
+          }
+        ]
+      },
+      {
+        id: 19,
+        title: "در هر متوازی‌الاضلاع، ضلع‌های روبرو (و زاویه‌های روبرو) با هم مساوی هستند.",
+        given: `${mt(v("ABCD"))} یک متوازی‌الاضلاع است (${mt(`${v("CD")} ${s("∥")} ${v("AB")}`)} و ${mt(`${v("BC")} ${s("∥")} ${v("AD")}`)}).`,
+        goal: `${mt(`${v("AB")} ${s("=")} ${v("DC")}`)}، ${mt(`${v("BC")} ${s("=")} ${v("AD")}`)} و ${mt(`${v("B̂")} ${s("=")} ${v("D̂")}`)} (و به همین ترتیب ${mt(`${v("Â")} ${s("=")} ${v("Ĉ")}`)}).`,
+        figCaption: "شکل ۱۹: رسم قطر AC در متوازی‌الاضلاع ABCD",
+        quiz: {
+          q: "قطر AC متوازی‌الاضلاع ABCD را به چه حالتی به دو مثلث هم‌نهشت تقسیم می‌کند؟",
+          options: ["ز ض ز", "ض ض ض", "وض", "ز ز ض"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ax = 66, ay = 26, bx = 158, by = 26, cx = 132, cy = 88, dx = 40, dy = 88;
+          return `
+            <svg viewBox="0 0 196 112">
+              <polygon id="g-tri-top" points="${ax},${ay} ${bx},${by} ${cx},${cy}" class="el-base" />
+              <polygon id="g-tri-bot" points="${ax},${ay} ${cx},${cy} ${dx},${dy}" class="el-base" />
+              <line id="g-diag" x1="${ax}" y1="${ay}" x2="${cx}" y2="${cy}" class="el-accent" />
+              <text x="60" y="20" class="lbl-base">A</text>
+              <text x="160" y="22" class="lbl-base">B</text>
+              <text x="135" y="98" class="lbl-base">C</text>
+              <text x="28" y="98" class="lbl-base">D</text>
+              <text x="86" y="39" class="lbl-fa">۱</text>
+              <text x="67" y="47" class="lbl-fa">۲</text>
+              <text x="114" y="82" class="lbl-fa">۱</text>
+              <text x="129" y="72" class="lbl-fa">۲</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — تبادل داخلی اول با مورب AC",
+            callout: "چون DC موازی AB است، زاویه‌های متبادل داخلی Â₁ و Ĉ₁ برابرند.",
+            focus: ["g-diag"],
+            text: `${mt(`${v("CD")} ${s("∥")} ${v("AB")}`)} ${fa("و مورب")} ${mt(`${v("AC")} ${s("⇒")} ${v("Â")}${n(1)} ${s("=")} ${v("Ĉ")}${n(1)}`)}`
+          },
+          {
+            label: "مرحله ۲ — ضلع مشترک و تبادل داخلی دوم",
+            callout: "AC ضلع مشترک است و چون BC موازی AD است، زاویه‌های Ĉ₂ و Â₂ نیز برابرند.",
+            focus: ["g-diag"],
+            text: `${mt(`${v("AC")} ${s("=")} ${v("AC")}`)} ${fa("و")} ${mt(`${v("BC")} ${s("∥")} ${v("AD")}`)} ${fa("و مورب")} ${mt(`${v("AC")} ${s("⇒")} ${v("Ĉ")}${n(2)} ${s("=")} ${v("Â")}${n(2)}`)}`
+          },
+          {
+            label: "مرحله ۳ — هم‌نهشتی و برابری اضلاع و زوایای روبرو",
+            callout: "به حالت (ز ض ز) دو مثلث هم‌نهشت‌اند؛ پس AB = DC، BC = AD و B̂ = D̂.",
+            focus: ["g-tri-top", "g-tri-bot"],
+            text: `${mt(`${longImplies("(ز ض ز)", true)} ${triAbove(v("ADC"))} ${s("≅")} ${triAbove(v("ABC"))} ${s("⇒")} ${v("AB")} ${s("=")} ${v("DC")} ${s(",")} ${v("BC")} ${s("=")} ${v("AD")} ${s(",")} ${v("B̂")} ${s("=")} ${v("D̂")}`)}`
+          }
+        ]
+      },
+      {
+        id: 20,
+        title: "در هر متوازی‌الاضلاع، قطرها همدیگر را نصف می‌کنند.",
+        given: `${mt(v("ABCD"))} یک متوازی‌الاضلاع است (${mt(`${v("AB")} ${s("∥")} ${v("DC")}`)} و ${mt(`${v("AB")} ${s("=")} ${v("DC")}`)}) و قطرهای ${mt(v("AC"))} و ${mt(v("BD"))} یکدیگر را در نقطه ${mt(v("O"))} قطع می‌کنند.`,
+        goal: `${mt(`${v("AO")} ${s("=")} ${v("OC")}`)} و ${mt(`${v("BO")} ${s("=")} ${v("OD")}`)}`,
+        figCaption: "شکل ۲۰: تقاطع قطرهای متوازی‌الاضلاع ABCD در O",
+        quiz: {
+          q: "در اثبات نصف شدن قطرها، کدام دو مثلث را هم‌نهشت می‌کنیم؟",
+          options: ["OAB و ODC", "ABD و BCD", "ABC و ACD", "OAD و OBC"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ax = 66, ay = 26, bx = 158, by = 26, cx = 132, cy = 88, dx = 40, dy = 88;
+          return `
+            <svg viewBox="0 0 196 112">
+              <polygon id="g-oab" points="${ax},${ay} ${bx},${by} 99,57" class="el-base" />
+              <polygon id="g-odc" points="${dx},${dy} ${cx},${cy} 99,57" class="el-base" />
+              <line id="g-ac" x1="${ax}" y1="${ay}" x2="${cx}" y2="${cy}" class="el-accent" />
+              <line id="g-bd" x1="${bx}" y1="${by}" x2="${dx}" y2="${dy}" class="el-accent" />
+              ${tickMark(ax, ay, bx, by, 1, 0.5)}
+              ${tickMark(dx, dy, cx, cy, 1, 0.5)}
+              <text x="60" y="20" class="lbl-base">A</text>
+              <text x="160" y="22" class="lbl-base">B</text>
+              <text x="135" y="98" class="lbl-base">C</text>
+              <text x="28" y="98" class="lbl-base">D</text>
+              <text x="90" y="61" class="lbl-base">O</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — تساوی دو زاویه متبادل داخلی",
+            callout: "چون AB موازی DC است، با مورب AC داریم Â₁ = Ĉ₁ و با مورب BD داریم B̂₂ = D̂₂.",
+            focus: ["g-ac", "g-bd"],
+            text: `${mt(`${v("Â")}${n(1)} ${s("=")} ${v("Ĉ")}${n(1)}`)} ${fa("و")} ${mt(`${v("B̂")}${n(2)} ${s("=")} ${v("D̂")}${n(2)}`)}`
+          },
+          {
+            label: "مرحله ۲ — برابری ضلع بین دو زاویه و هم‌نهشتی (ز ض ز)",
+            callout: "ضلع AB = DC بین این دو زاویه برابر است؛ پس مثلث‌های OAB و ODC هم‌نهشت‌اند.",
+            focus: ["g-oab", "g-odc"],
+            text: `${mt(`${v("AB")} ${s("=")} ${v("DC")} ${longImplies("(ز ض ز)", true)} ${triAbove(v("OAB"))} ${s("≅")} ${triAbove(v("ODC"))}`)}`
+          },
+          {
+            label: "مرحله ۳ — نصف شدن قطرها",
+            callout: "از هم‌نهشتی نتیجه می‌شود AO = OC و BO = OD.",
+            focus: ["g-ac", "g-bd"],
+            text: `${mt(`${triAbove(v("OAB"))} ${s("≅")} ${triAbove(v("ODC"))} ${s("⇒")} ${v("AO")} ${s("=")} ${v("OC")} ${fa("و")} ${v("BO")} ${s("=")} ${v("OD")}`)}`
+          }
+        ]
+      },
+      {
+        id: 21,
+        title: "در متوازی‌الاضلاع، هر دو رأس مقابل، از قطر بین آن‌ها به یک فاصله هستند.",
+        given: `${mt(v("ABCD"))} یک متوازی‌الاضلاع است (${mt(`${v("AD")} ${s("∥")} ${v("BC")}`)} و ${mt(`${v("AD")} ${s("=")} ${v("BC")}`)}) و ${mt(`${v("AA")}${s("′")}`)} و ${mt(`${v("CC")}${s("′")}`)} به ترتیب از رأس‌های ${mt(v("A"))} و ${mt(v("C"))} بر قطر ${mt(v("BD"))} عمود شده‌اند (${mt(`${v("Â")}${s("′")} ${s("=")} ${v("Ĉ")}${s("′")} ${s("=")} ${n(90)}${n("°")}`)}).`,
+        goal: `فاصله رأس ${mt(v("A"))} از قطر ${mt(v("BD"))} برابر است با فاصله رأس ${mt(v("C"))} از قطر ${mt(v("BD"))} (${mt(`${v("AA")}${s("′")} ${s("=")} ${v("CC")}${s("′")}`)}).`,
+        figCaption: "شکل ۲۱: عمودهای AA' و CC' بر قطر BD",
+        quiz: {
+          q: "در دو مثلث قائم‌الزاویه AA'D و CC'B، وتر AD با وتر BC برابر و زاویه D̂₁ با B̂₁ برابر است؛ حالت چیست؟",
+          options: ["وز", "ض ز ض", "ض ض ض", "وض"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ax = 66, ay = 26, bx = 158, by = 26, cx = 132, cy = 88, dx = 40, dy = 88;
+          const a2x = 40 + 0.389 * 118, a2y = 88 - 0.389 * 62;
+          const c2x = 40 + 0.611 * 118, c2y = 88 - 0.611 * 62;
+          return `
+            <svg viewBox="0 0 196 112">
+              <polygon id="g-t1" points="${ax},${ay} ${a2x.toFixed(1)},${a2y.toFixed(1)} ${dx},${dy}" class="el-base" />
+              <polygon id="g-t2" points="${cx},${cy} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${bx},${by}" class="el-base" />
+              <line x1="${dx}" y1="${dy}" x2="${bx}" y2="${by}" class="el-base" />
+              <line id="g-p1" x1="${ax}" y1="${ay}" x2="${a2x.toFixed(1)}" y2="${a2y.toFixed(1)}" class="el-accent" />
+              <line id="g-p2" x1="${cx}" y1="${cy}" x2="${c2x.toFixed(1)}" y2="${c2y.toFixed(1)}" class="el-accent" />
+              <path d="${rightSquare(a2x, a2y, ax, ay, dx, dy, 5.5)}" class="el-base" />
+              <path d="${rightSquare(c2x, c2y, cx, cy, bx, by, 5.5)}" class="el-base" />
+              <text x="60" y="20" class="lbl-base">A</text>
+              <text x="160" y="22" class="lbl-base">B</text>
+              <text x="135" y="98" class="lbl-base">C</text>
+              <text x="28" y="98" class="lbl-base">D</text>
+              <text x="88" y="75" class="lbl-base">A'</text>
+              <text x="103" y="45" class="lbl-base">C'</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — بررسی شرایط (وز)",
+            callout: "زاویه‌های قائم Â' و Ĉ'، وترهای برابر AD و BC، و زاویه‌های متبادل داخلی D̂₁ و B̂₁ برابرند.",
+            focus: ["g-p1", "g-p2"],
+            text: `${mt(`${v("Â")}${s("′")} ${eqTop("۹۰°")} ${v("Ĉ")}${s("′")}`)} ، ${mt(`${v("AD")} ${s("=")} ${v("BC")}`)} ، ${mt(`${v("D̂")}${n(1)} ${s("=")} ${v("B̂")}${n(1)}`)}`
+          },
+          {
+            label: "مرحله ۲ — هم‌نهشتی مثلث‌های AA'D و CC'B",
+            callout: "به حالت (وز) دو مثلث قائم‌الزاویه هم‌نهشت‌اند.",
+            focus: ["g-t1", "g-t2"],
+            text: `${mt(`${longImplies("(وز)", true)} ${triAbove(`${v("AA")}${s("′")}${v("D")}`)} ${s("≅")} ${triAbove(`${v("CC")}${s("′")}${v("B")}`)}`)}`
+          },
+          {
+            label: "مرحله ۳ — برابری فاصله‌ها تا قطر BD",
+            callout: "از هم‌نهشتی نتیجه می‌شود AA' = CC'؛ یعنی فاصله دو رأس مقابل از قطر برابر است.",
+            focus: ["g-p1", "g-p2"],
+            text: `${mt(`${triAbove(`${v("AA")}${s("′")}${v("D")}`)} ${s("≅")} ${triAbove(`${v("CC")}${s("′")}${v("B")}`)} ${s("⇒")} ${v("AA")}${s("′")} ${eqTop("فاصله‌ها")} ${v("CC")}${s("′")}`)}`
+          }
+        ]
+      },
+      {
+        id: 22,
+        title: "در هر مستطیل، قطرها با هم برابرند.",
+        given: `${mt(v("ABCD"))} یک مستطیل است (${mt(`${v("AD")} ${s("=")} ${v("BC")}`)} و ${mt(`${v("D̂")} ${s("=")} ${v("Ĉ")} ${s("=")} ${n(90)}${n("°")}`)}) و قطرهای ${mt(v("AC"))} و ${mt(v("BD"))} رسم شده‌اند.`,
+        goal: `قطرها با هم برابرند (${mt(`${v("AC")} ${s("=")} ${v("BD")}`)}).`,
+        figCaption: "شکل ۲۲: مستطیل ABCD و قطرهای AC و BD",
+        quiz: {
+          q: "برای اثبات برابری قطرهای AC و BD در مستطیل، کدام دو مثلث هم‌نهشت می‌شوند؟",
+          options: ["ADC و BDC", "OAB و OCD", "ABD و ABC", "هیچ‌کدام"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ax = 66, ay = 16, bx = 130, by = 16, cx = 130, cy = 96, dx = 66, dy = 96;
+          return `
+            <svg viewBox="0 0 196 112">
+              <rect x="${ax}" y="${ay}" width="${bx - ax}" height="${cy - ay}" class="el-base" />
+              <line id="g-ac" x1="${ax}" y1="${ay}" x2="${cx}" y2="${cy}" class="el-accent" />
+              <line id="g-bd" x1="${bx}" y1="${by}" x2="${dx}" y2="${dy}" class="el-accent" />
+              <path id="g-sq-d" d="${rightSquare(dx, dy, ax, ay, cx, cy, 6.5)}" class="el-base" />
+              <path id="g-sq-c" d="${rightSquare(cx, cy, bx, by, dx, dy, 6.5)}" class="el-base" />
+              <text x="53" y="22" class="lbl-base">A</text>
+              <text x="134" y="22" class="lbl-base">B</text>
+              <text x="134" y="102" class="lbl-base">C</text>
+              <text x="53" y="102" class="lbl-base">D</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — بررسی شرایط (ض ز ض)",
+            callout: "در مثلث‌های ADC و BDC داریم: AD = BC، زاویه قائمه D̂ = Ĉ = ۹۰° و ضلع DC مشترک است.",
+            focus: ["g-sq-d", "g-sq-c"],
+            text: `${mt(`${v("AD")} ${s("=")} ${v("BC")}`)} ، ${mt(`${v("D̂")} ${eqTop("۹۰°")} ${v("Ĉ")}`)} ، ${mt(`${v("DC")} ${s("=")} ${v("DC")}`)}`
+          },
+          {
+            label: "مرحله ۲ — هم‌نهشتی مثلث‌های ADC و BDC",
+            callout: "به حالت (ض ز ض) دو مثلث ADC و BDC هم‌نهشت‌اند.",
+            focus: ["g-ac", "g-bd"],
+            text: `${mt(`${longImplies("(ض ض ز)", true)} ${triAbove(v("ADC"))} ${s("≅")} ${triAbove(v("BDC"))}`)}`
+          },
+          {
+            label: "مرحله ۳ — برابری قطرهای مستطیل",
+            callout: "از هم‌نهشتی نتیجه می‌شود AC = BD؛ یعنی قطرهای مستطیل با هم برابرند.",
+            focus: ["g-ac", "g-bd"],
+            text: `${mt(`${triAbove(v("ADC"))} ${s("≅")} ${triAbove(v("BDC"))} ${s("⇒")} ${v("AC")} ${eqTop("قطرها")} ${v("BD")}`)}`
+          }
+        ]
+      },
+      {
+        id: 23,
+        title: "در هر لوزی، قطر، نیم‌ساز زوایا هم می‌باشد.",
+        given: `${mt(v("ABCD"))} یک لوزی است (${mt(`${v("DA")} ${s("=")} ${v("AB")} ${s("=")} ${v("DC")} ${s("=")} ${v("CB")}`)}) و قطر ${mt(v("AC"))} رسم شده است.`,
+        goal: `${mt(v("AC"))} نیم‌ساز ${mt(v("Â"))} (${mt(`${v("Â")}${n(1)} ${s("=")} ${v("Â")}${n(2)}`)}) و ${mt(v("AC"))} نیم‌ساز ${mt(v("Ĉ"))} (${mt(`${v("Ĉ")}${n(1)} ${s("=")} ${v("Ĉ")}${n(2)}`)}) است.`,
+        figCaption: "شکل ۲۳: لوزی ABCD و قطر AC",
+        quiz: {
+          q: "در لوزی ABCD، مثلث‌های DAC و BAC با کدام حالت هم‌نهشت می‌شوند؟",
+          options: ["ض ض ض", "ض ز ض", "ز ض ز", "وض"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ax = 98, ay = 18, bx = 156, by = 56, cx = 98, cy = 94, dx = 40, dy = 56;
+          return `
+            <svg viewBox="0 0 196 112">
+              <polygon id="g-dac" points="${ax},${ay} ${cx},${cy} ${dx},${dy}" class="el-base" />
+              <polygon id="g-bac" points="${ax},${ay} ${bx},${by} ${cx},${cy}" class="el-base" />
+              <line id="g-diag" x1="${ax}" y1="${ay}" x2="${cx}" y2="${cy}" class="el-accent" />
+              <text x="94" y="13" class="lbl-base">A</text>
+              <text x="160" y="60" class="lbl-base">B</text>
+              <text x="94" y="106" class="lbl-base">C</text>
+              <text x="27" y="60" class="lbl-base">D</text>
+              <text x="89" y="36" class="lbl-fa">۱</text>
+              <text x="103" y="36" class="lbl-fa">۲</text>
+              <text x="89" y="84" class="lbl-fa">۱</text>
+              <text x="103" y="84" class="lbl-fa">۲</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — بررسی شرایط (ض ض ض)",
+            callout: "لوزی چهار ضلع برابر دارد (DA = AB و DC = CB) و قطر AC ضلع مشترک است.",
+            focus: ["g-diag"],
+            text: `${mt(`${v("DA")} ${s("=")} ${v("AB")}`)} ، ${mt(`${v("DC")} ${s("=")} ${v("CB")}`)} ، ${mt(`${v("AC")} ${s("=")} ${v("AC")}`)}`
+          },
+          {
+            label: "مرحله ۲ — هم‌نهشتی مثلث‌های DAC و BAC",
+            callout: "به حالت (ض ض ض) دو مثلث هم‌نهشت‌اند.",
+            focus: ["g-dac", "g-bac"],
+            text: `${mt(`${longImplies("(ض ض ض)", true)} ${triAbove(v("DAC"))} ${s("≅")} ${triAbove(v("BAC"))}`)}`
+          },
+          {
+            label: "مرحله ۳ — نتیجه نیم‌ساز بودن قطر AC",
+            callout: "از هم‌نهشتی نتیجه می‌شود Â₁ = Â₂ و Ĉ₁ = Ĉ₂؛ پس قطر AC نیم‌ساز زوایای A و C است.",
+            focus: ["g-diag"],
+            text: `${mt(`${v("Â")}${n(1)} ${s("=")} ${v("Â")}${n(2)}`)} ${fa("و")} ${mt(`${v("Ĉ")}${n(1)} ${s("=")} ${v("Ĉ")}${n(2)}`)}`
+          }
+        ]
+      },
+      {
+        id: 24,
+        title: "در یک دایره، اگر دو کمان برابر باشند، وترهای نظیر آن‌ها با هم برابرند.",
+        given: `در دایره به مرکز ${mt(v("O"))}، دو کمان ${mt(arcAbove(v("AB")))} و ${mt(arcAbove(v("CD")))} برابرند (${mt(`${arcAbove(v("AB"))} ${s("=")} ${arcAbove(v("CD"))}`)}).`,
+        goal: `وترهای نظیر آن‌ها برابرند (${mt(`${v("AB")} ${s("=")} ${v("CD")}`)}).`,
+        figCaption: "شکل ۲۴: کمان‌های مساوی AB و CD در دایره",
+        quiz: {
+          q: "در دایره، برابری دو کمان چه نتیجه‌ای درباره زاویه‌های مرکزی نظیر آن‌ها می‌دهد؟",
+          options: ["زاویه‌های مرکزی برابرند", "زاویه‌های مرکزی مکمل‌اند", "زاویه‌های مرکزی قائمه می‌شوند", "رابطه‌ای ندارند"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ox = 98, oy = 56, R = 38;
+          const ax = 66, ay = 36, bx = 104, by = 18.5, cx = 134, cy = 44, dx = 116, dy = 89;
+          return `
+            <svg viewBox="0 0 196 112">
+              <circle cx="${ox}" cy="${oy}" r="${R}" class="el-base" />
+              <polygon id="g-oab" points="${ox},${oy} ${ax},${ay} ${bx},${by}" class="el-base" />
+              <polygon id="g-ocd" points="${ox},${oy} ${cx},${cy} ${dx},${dy}" class="el-base" />
+              <line id="g-wab" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" class="el-accent" />
+              <line id="g-wcd" x1="${cx}" y1="${cy}" x2="${dx}" y2="${dy}" class="el-accent" />
+              ${tickMark(ox, oy, ax, ay, 1, 0.5)}
+              ${tickMark(ox, oy, bx, by, 1, 0.5)}
+              ${tickMark(ox, oy, cx, cy, 1, 0.5)}
+              ${tickMark(ox, oy, dx, dy, 1, 0.5)}
+              <text x="83" y="61" class="lbl-base">O</text>
+              <text x="53" y="34" class="lbl-base">A</text>
+              <text x="105" y="15" class="lbl-base">B</text>
+              <text x="139" y="44" class="lbl-base">C</text>
+              <text x="120" y="96" class="lbl-base">D</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — شعاع‌های برابر و زاویه‌های مرکزی برابر",
+            callout: "شعاع‌های OA = OC و OB = OD برابرند و با برابری کمان‌ها، زاویه‌های مرکزی Ô₁ و Ô₂ نیز برابرند.",
+            focus: ["g-oab", "g-ocd"],
+            text: `${mt(`${v("OA")} ${s("=")} ${v("OC")}`)} ، ${mt(`${v("OD")} ${s("=")} ${v("OB")}`)} ، ${mt(`${arcAbove(v("AB"))} ${s("=")} ${arcAbove(v("CD"))} ${s("⇒")} ${v("Ô")}${n(1)} ${s("=")} ${v("Ô")}${n(2)}`)}`
+          },
+          {
+            label: "مرحله ۲ — هم‌نهشتی مثلث‌های OAB و OCD",
+            callout: "به حالت (ض ز ض) مثلث‌های OAB و OCD هم‌نهشت‌اند.",
+            focus: ["g-oab", "g-ocd"],
+            text: `${mt(`${longImplies("(ض ز ض)", true)} ${triAbove(v("OAB"))} ${s("≅")} ${triAbove(v("OCD"))}`)}`
+          },
+          {
+            label: "مرحله ۳ — برابری دو وتر AB و CD",
+            callout: "از هم‌نهشتی نتیجه می‌شود AB = CD.",
+            focus: ["g-wab", "g-wcd"],
+            text: `${mt(`${triAbove(v("OAB"))} ${s("≅")} ${triAbove(v("OCD"))} ${s("⇒")} ${v("AB")} ${eqTop("وترها")} ${v("CD")}`)}`
+          }
+        ]
+      },
+      {
+        id: 25,
+        title: "در یک دایره، اگر دو وتر برابر باشند، کمان‌های نظیر آن‌ها با هم برابرند.",
+        given: `در دایره به مرکز ${mt(v("O"))}، دو وتر ${mt(v("AB"))} و ${mt(v("CD"))} برابرند (${mt(`${v("AB")} ${s("=")} ${v("CD")}`)}).`,
+        goal: `کمان‌های نظیر آن‌ها برابرند (${mt(`${arcAbove(v("AB"))} ${s("=")} ${arcAbove(v("CD"))}`)}).`,
+        figCaption: "شکل ۲۵: وترهای مساوی AB و CD در دایره",
+        quiz: {
+          q: "در مثلث‌های OAB و OCD با وترهای برابر و شعاع‌های برابر، هم‌نهشتی با کدام حالت است؟",
+          options: ["ض ض ض", "ض ز ض", "ز ض ز", "وض"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ox = 98, oy = 56, R = 38;
+          const ax = 66, ay = 36, bx = 104, by = 18.5, cx = 134, cy = 44, dx = 116, dy = 89;
+          return `
+            <svg viewBox="0 0 196 112">
+              <circle cx="${ox}" cy="${oy}" r="${R}" class="el-base" />
+              <polygon id="g-oab" points="${ox},${oy} ${ax},${ay} ${bx},${by}" class="el-base" />
+              <polygon id="g-ocd" points="${ox},${oy} ${cx},${cy} ${dx},${dy}" class="el-base" />
+              <line id="g-wab" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" class="el-accent" />
+              <line id="g-wcd" x1="${cx}" y1="${cy}" x2="${dx}" y2="${dy}" class="el-accent" />
+              ${tickMark(ox, oy, ax, ay, 1, 0.5)}
+              ${tickMark(ox, oy, bx, by, 1, 0.5)}
+              ${tickMark(ox, oy, cx, cy, 1, 0.5)}
+              ${tickMark(ox, oy, dx, dy, 1, 0.5)}
+              ${tickMark(ax, ay, bx, by, 2, 0.5)}
+              ${tickMark(cx, cy, dx, dy, 2, 0.5)}
+              <text x="83" y="61" class="lbl-base">O</text>
+              <text x="53" y="34" class="lbl-base">A</text>
+              <text x="105" y="15" class="lbl-base">B</text>
+              <text x="139" y="44" class="lbl-base">C</text>
+              <text x="120" y="96" class="lbl-base">D</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — بررسی شرایط (ض ض ض)",
+            callout: "شعاع‌های OA = OC و OB = OD برابرند و وترهای AB و CD نیز طبق فرض برابرند.",
+            focus: ["g-wab", "g-wcd"],
+            text: `${mt(`${v("OA")} ${s("=")} ${v("OC")}`)} ، ${mt(`${v("OD")} ${s("=")} ${v("OB")}`)} ، ${mt(`${v("AB")} ${eqTop("وترها")} ${v("CD")}`)}`
+          },
+          {
+            label: "مرحله ۲ — هم‌نهشتی مثلث‌های OAB و OCD",
+            callout: "به حالت (ض ض ض) دو مثلث OAB و OCD هم‌نهشت‌اند.",
+            focus: ["g-oab", "g-ocd"],
+            text: `${mt(`${longImplies("(ض ض ض)", true)} ${triAbove(v("OAB"))} ${s("≅")} ${triAbove(v("OCD"))}`)}`
+          },
+          {
+            label: "مرحله ۳ — برابری دو کمان نظیر",
+            callout: "از هم‌نهشتی نتیجه می‌شود Ô₁ = Ô₂ و در نتیجه کمان‌های AB و CD برابرند.",
+            focus: ["g-oab", "g-ocd"],
+            text: `${mt(`${triAbove(v("OAB"))} ${s("≅")} ${triAbove(v("OCD"))} ${s("⇒")} ${v("Ô")}${n(1)} ${s("=")} ${v("Ô")}${n(2)} ${longImplies("زاویه‌ی مرکزی")} ${arcAbove(v("AB"))} ${eqTop("کمان‌ها")} ${arcAbove(v("CD"))}`)}`
+          }
+        ]
+      },
+      {
+        id: 26,
+        title: "در دایره، شعاع عمود بر وتر، منصف وتر هم است.",
+        given: `در دایره به مرکز ${mt(v("O"))}، شعاع شامل ${mt(v("OH"))} بر وتر ${mt(v("AB"))} عمود است (${mt(`${v("Ĥ")}${n(1)} ${s("=")} ${v("Ĥ")}${n(2)} ${s("=")} ${n(90)}${n("°")}`)}).`,
+        goal: `شعاع شامل ${mt(v("OH"))} منصف وتر است (${mt(`${v("AH")} ${s("=")} ${v("HB")}`)}).`,
+        figCaption: "شکل ۲۶: شعاع شامل OH عمود بر وتر AB",
+        quiz: {
+          q: "در مثلث‌های قائم‌الزاویه OHA و OHB، وترهای OA و OB برابر و ضلع OH مشترک است؛ حالت چیست؟",
+          options: ["وض", "ض ز ض", "ز ض ز", "ض ض ض"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ox = 98, oy = 48, R = 38;
+          const ax = 66, ay = 68, bx = 130, by = 68, hx = 98, hy = 68;
+          return `
+            <svg viewBox="0 0 196 112">
+              <circle cx="${ox}" cy="${oy}" r="${R}" class="el-base" />
+              <line id="g-ab" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" class="el-base" />
+              <line id="g-oa" x1="${ox}" y1="${oy}" x2="${ax}" y2="${ay}" class="el-base" />
+              <line id="g-ob" x1="${ox}" y1="${oy}" x2="${bx}" y2="${by}" class="el-base" />
+              <line id="g-oh" x1="${ox}" y1="${oy}" x2="${hx}" y2="${hy}" class="el-accent" />
+              <path id="g-sq" d="${rightSquare(hx, hy, ox, oy, ax, ay, 5.5)}" class="el-base" />
+              <text x="94" y="42" class="lbl-base">O</text>
+              <text x="53" y="74" class="lbl-base">A</text>
+              <text x="134" y="74" class="lbl-base">B</text>
+              <text x="94" y="81" class="lbl-base">H</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — بررسی شرایط (وض)",
+            callout: "شعاع‌های OA و OB برابرند، Ĥ₁ = Ĥ₂ = ۹۰° است و OH ضلع مشترک است.",
+            focus: ["g-oh", "g-sq"],
+            text: `${mt(`${v("OA")} ${s("=")} ${v("OB")}`)} ، ${mt(`${v("Ĥ")}${n(1)} ${eqTop("۹۰°")} ${v("Ĥ")}${n(2)}`)} ، ${mt(`${v("OH")} ${s("=")} ${v("OH")}`)}`
+          },
+          {
+            label: "مرحله ۲ — هم‌نهشتی مثلث‌های OHA و OHB",
+            callout: "به حالت (وض) مثلث‌های قائم‌الزاویه OHA و OHB هم‌نهشت‌اند.",
+            focus: ["g-oa", "g-ob"],
+            text: `${mt(`${longImplies("(وض)", true)} ${triAbove(v("OHA"))} ${s("≅")} ${triAbove(v("OHB"))}`)}`
+          },
+          {
+            label: "مرحله ۳ — منصف شدن وتر AB",
+            callout: "از هم‌نهشتی نتیجه می‌شود AH = HB؛ یعنی شعاع عمود بر وتر، منصف آن است.",
+            focus: ["g-ab"],
+            text: `${mt(`${triAbove(v("OHA"))} ${s("≅")} ${triAbove(v("OHB"))} ${s("⇒")} ${v("AH")} ${s("=")} ${v("HB")}`)}`
+          }
+        ]
+      },
+      {
+        id: 27,
+        title: "در دایره، شعاع منصف وتر، عمود بر وتر هم است.",
+        given: `در دایره به مرکز ${mt(v("O"))}، شعاع شامل ${mt(v("OH"))} منصف وتر ${mt(v("AB"))} است (${mt(`${v("AH")} ${s("=")} ${v("HB")}`)}).`,
+        goal: `شعاع شامل ${mt(v("OH"))} عمود وتر است (${mt(`${v("Ĥ")}${n(1)} ${s("=")} ${v("Ĥ")}${n(2)} ${s("=")} ${n(90)}${n("°")}`)}).`,
+        figCaption: "شکل ۲۷: شعاع شامل OH منصف وتر AB",
+        quiz: {
+          q: "در مثلث‌های OHA و OHB، شعاع‌های OA و OB، نیمه‌های AH و BH و ضلع مشترک OH داریم؛ حالت چیست؟",
+          options: ["ض ض ض", "ض ز ض", "ز ض ز", "وض"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ox = 98, oy = 48, R = 38;
+          const ax = 66, ay = 68, bx = 130, by = 68, hx = 98, hy = 68;
+          return `
+            <svg viewBox="0 0 196 112">
+              <circle cx="${ox}" cy="${oy}" r="${R}" class="el-base" />
+              <line id="g-ab" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" class="el-base" />
+              <line id="g-oa" x1="${ox}" y1="${oy}" x2="${ax}" y2="${ay}" class="el-base" />
+              <line id="g-ob" x1="${ox}" y1="${oy}" x2="${bx}" y2="${by}" class="el-base" />
+              <line id="g-oh" x1="${ox}" y1="${oy}" x2="${hx}" y2="${hy}" class="el-accent" />
+              ${tickMark(ax, ay, hx, hy, 1, 0.5)}
+              ${tickMark(hx, hy, bx, by, 1, 0.5)}
+              <text x="94" y="42" class="lbl-base">O</text>
+              <text x="53" y="74" class="lbl-base">A</text>
+              <text x="134" y="74" class="lbl-base">B</text>
+              <text x="94" y="81" class="lbl-base">H</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — بررسی شرایط (ض ض ض)",
+            callout: "OA = OB شعاع دایره، AH = HB فرض منصف بودن وتر، و OH ضلع مشترک است.",
+            focus: ["g-ab", "g-oh"],
+            text: `${mt(`${v("OA")} ${s("=")} ${v("OB")}`)} ، ${mt(`${v("AH")} ${s("=")} ${v("HB")}`)} ، ${mt(`${v("OH")} ${s("=")} ${v("OH")}`)}`
+          },
+          {
+            label: "مرحله ۲ — هم‌نهشتی مثلث‌های OHA و OHB",
+            callout: "به حالت (ض ض ض) دو مثلث OHA و OHB هم‌نهشت‌اند.",
+            focus: ["g-oa", "g-ob"],
+            text: `${mt(`${longImplies("(ض ض ض)", true)} ${triAbove(v("OHA"))} ${s("≅")} ${triAbove(v("OHB"))}`)}`
+          },
+          {
+            label: "مرحله ۳ — قائمه بودن و عمود بودن بر وتر",
+            callout: "از هم‌نهشتی Ĥ₁ = Ĥ₂ و چون مکمل هم‌اند، هر دو ۹۰° می‌شوند.",
+            focus: ["g-oh"],
+            text: `${mt(`${v("Ĥ")}${n(1)} ${s("=")} ${v("Ĥ")}${n(2)} ${s("⇒")} ${v("Ĥ")}${n(1)} ${s("=")} ${v("Ĥ")}${n(2)} ${s("=")} ${n(90)}${n("°")}`)}`
+          }
+        ]
+      },
+      {
+        id: 28,
+        title: "دو مماس رسم‌شده از نقطه‌ی خارج دایره، با هم برابرند.",
+        given: `از نقطه ${mt(v("M"))} خارج دایره به مرکز ${mt(v("O"))}، دو خط مماس ${mt(v("AM"))} و ${mt(v("BM"))} در نقاط تماس ${mt(v("A"))} و ${mt(v("B"))} بر دایره رسم شده‌اند.`,
+        goal: `مماس‌ها با هم برابرند (${mt(`${v("AM")} ${s("=")} ${v("BM")}`)}).`,
+        figCaption: "شکل ۲۸: دو مماس MA و MB از نقطه M خارج دایره",
+        quiz: {
+          q: "خط مماس در نقطه تماس با شعاع دایره چه زاویه‌ای می‌سازد؟",
+          options: ["۹۰ درجه (عمود است)", "۴۵ درجه", "۶۰ درجه", "موازی است"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ox = 66, oy = 56, R = 32;
+          const ax = 82, ay = 28.3, bx = 82, by = 83.7, mx = 130, my = 56;
+          return `
+            <svg viewBox="0 0 196 112">
+              <circle cx="${ox}" cy="${oy}" r="${R}" class="el-base" />
+              <line id="g-om" x1="${ox}" y1="${oy}" x2="${mx}" y2="${my}" class="el-base" />
+              <line id="g-oa" x1="${ox}" y1="${oy}" x2="${ax}" y2="${ay}" class="el-base" />
+              <line id="g-ob" x1="${ox}" y1="${oy}" x2="${bx}" y2="${by}" class="el-base" />
+              <line id="g-ma" x1="${ax}" y1="${ay}" x2="${mx}" y2="${my}" class="el-accent" />
+              <line id="g-mb" x1="${bx}" y1="${by}" x2="${mx}" y2="${my}" class="el-accent" />
+              <path id="g-sq-a" d="${rightSquare(ax, ay, ox, oy, mx, my, 5.5)}" class="el-base" />
+              <path id="g-sq-b" d="${rightSquare(bx, by, ox, oy, mx, my, 5.5)}" class="el-base" />
+              <text x="51" y="60" class="lbl-base">O</text>
+              <text x="78" y="22" class="lbl-base">A</text>
+              <text x="78" y="96" class="lbl-base">B</text>
+              <text x="134" y="60" class="lbl-base">M</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — بررسی شرایط (وض)",
+            callout: "OA = OB شعاع‌اند، مماس بر شعاع عمود است (Â = B̂ = ۹۰°) و OM وتر مشترک است.",
+            focus: ["g-sq-a", "g-sq-b", "g-om"],
+            text: `${mt(`${v("OA")} ${s("=")} ${v("OB")}`)} ، ${mt(`${v("Â")} ${eqTop("۹۰°")} ${v("B̂")}`)} ، ${mt(`${v("OM")} ${s("=")} ${v("OM")}`)}`
+          },
+          {
+            label: "مرحله ۲ — هم‌نهشتی مثلث‌های OMA و OMB",
+            callout: "به حالت (وض) مثلث‌های قائم‌الزاویه OMA و OMB هم‌نهشت‌اند.",
+            focus: ["g-oa", "g-ob"],
+            text: `${mt(`${longImplies("(وض)", true)} ${triAbove(v("OMA"))} ${s("≅")} ${triAbove(v("OMB"))}`)}`
+          },
+          {
+            label: "مرحله ۳ — برابری دو مماس AM و BM",
+            callout: "از هم‌نهشتی نتیجه می‌شود AM = BM.",
+            focus: ["g-ma", "g-mb"],
+            text: `${mt(`${triAbove(v("OMA"))} ${s("≅")} ${triAbove(v("OMB"))} ${s("⇒")} ${v("AM")} ${eqTop("مماس‌ها")} ${v("BM")}`)}`
+          }
+        ]
+      },
+      {
+        id: 29,
+        title: `در نیم‌دایره‌ی مقابل، اگر ${mt(`${v("AC")} ${s("=")} ${v("BD")}`)}، آن‌گاه ${mt(`${triAbove(v("ACD"))} ${s("≅")} ${triAbove(v("BCD"))}`)}`,
+        given: `در نیم‌دایره‌ای به مرکز ${mt(v("O"))} و قطر ${mt(v("CD"))}، دو نقطه ${mt(v("A"))} و ${mt(v("B"))} روی نیم‌دایره قرار دارند و ${mt(`${v("AC")} ${s("=")} ${v("BD")}`)} است.`,
+        goal: `${mt(`${triAbove(v("ACD"))} ${s("≅")} ${triAbove(v("BCD"))}`)}`,
+        figCaption: "شکل ۲۹: نیم‌دایره به قطر CD و نقاط A و B",
+        quiz: {
+          q: "زاویه محاطی روبرو به قطر (نیم‌دایره) چند درجه است؟",
+          options: ["۹۰ درجه", "۱۸۰ درجه", "۴۵ درجه", "۶۰ درجه"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const cx = 42, cy = 84, dx = 154, dy = 84, ox = 98, oy = 84, R = 56;
+          const ax = 76, ay = 32.5, bx = 120, by = 32.5;
+          return `
+            <svg viewBox="0 0 196 112">
+              <path d="M ${cx},${cy} A ${R},${R} 0 0,1 ${dx},${dy}" class="el-base" />
+              <line id="g-cd" x1="${cx}" y1="${cy}" x2="${dx}" y2="${dy}" class="el-base" />
+              <line id="g-ac" x1="${cx}" y1="${cy}" x2="${ax}" y2="${ay}" class="el-accent" />
+              <line id="g-bd" x1="${dx}" y1="${dy}" x2="${bx}" y2="${by}" class="el-accent" />
+              <line id="g-ad" x1="${ax}" y1="${ay}" x2="${dx}" y2="${dy}" class="el-base" />
+              <line id="g-bc" x1="${bx}" y1="${by}" x2="${cx}" y2="${cy}" class="el-base" />
+              <path id="g-sq-a" d="${rightSquare(ax, ay, cx, cy, dx, dy, 6)}" class="el-base" />
+              <path id="g-sq-b" d="${rightSquare(bx, by, dx, dy, cx, cy, 6)}" class="el-base" />
+              <text x="70" y="28" class="lbl-base">A</text>
+              <text x="122" y="28" class="lbl-base">B</text>
+              <text x="28" y="88" class="lbl-base">C</text>
+              <text x="158" y="88" class="lbl-base">D</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — قائمه بودن زاویه‌های A و B",
+            callout: "زاویه‌های محاطی Â و B̂ روبرو به قطر CD هستند؛ پس هر دو ۹۰°‌اند.",
+            focus: ["g-sq-a", "g-sq-b"],
+            text: `${fa("زاویه‌ی محاطی روبرو به نیم‌دایره")} ${mt(`${s("⇒")} ${v("Â")} ${eqTop("۹۰°")} ${v("B̂")}`)}`
+          },
+          {
+            label: "مرحله ۲ — وتر مشترک CD و فرض AC = BD",
+            callout: "وتر CD مشترک است و طبق فرض AC = BD.",
+            focus: ["g-cd", "g-ac", "g-bd"],
+            text: `${mt(`${v("CD")} ${s("=")} ${v("CD")}`)} ${fa("و")} ${mt(`${v("AC")} ${s("=")} ${v("BD")}`)}`
+          },
+          {
+            label: "مرحله ۳ — هم‌نهشتی به حالت (وض)",
+            callout: "به حالت (وض) مثلث‌های قائم‌الزاویه ACD و BCD هم‌نهشت‌اند.",
+            focus: ["g-ad", "g-bc"],
+            text: `${mt(`${longImplies("(وض)", true)} ${triAbove(v("ACD"))} ${s("≅")} ${triAbove(v("BCD"))}`)}`
+          }
+        ]
+      },
+      {
+        id: 30,
+        title: `در لوزی مقابل، اگر ${mt(v("M"))} و ${mt(v("N"))} وسط اضلاع باشند، آن‌گاه ${mt(`${triAbove(v("ADM"))} ${s("≅")} ${triAbove(v("ABN"))}`)}`,
+        given: `${mt(v("ABCD"))} یک لوزی است و نقاط ${mt(v("M"))} و ${mt(v("N"))} به ترتیب وسط اضلاع ${mt(v("DC"))} و ${mt(v("BC"))} هستند.`,
+        goal: `${mt(`${triAbove(v("ADM"))} ${s("≅")} ${triAbove(v("ABN"))}`)}`,
+        figCaption: "شکل ۳۰: لوزی ABCD و نقاط وسط M و N",
+        quiz: {
+          q: "چون M و N وسط اضلاع برابر DC و BC هستند، چه نتیجه‌ای برای DM و BN می‌گیریم؟",
+          options: ["DM = BN", "DM = 2BN", "DM عمود بر BN", "رابطه‌ای ندارند"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ax = 98, ay = 18, bx = 136, by = 56, cx = 98, cy = 94, dx = 60, dy = 56;
+          const mx = 79, my = 75, nx = 117, ny = 75;
+          return `
+            <svg viewBox="0 0 196 112">
+              <polygon id="g-adm" points="${ax},${ay} ${dx},${dy} ${mx},${my}" class="el-accent" />
+              <polygon id="g-abn" points="${ax},${ay} ${bx},${by} ${nx},${ny}" class="el-accent" />
+              <line x1="${bx}" y1="${by}" x2="${cx}" y2="${cy}" class="el-base" />
+              <line x1="${cx}" y1="${cy}" x2="${dx}" y2="${dy}" class="el-base" />
+              <text x="94" y="13" class="lbl-base">A</text>
+              <text x="140" y="60" class="lbl-base">B</text>
+              <text x="94" y="106" class="lbl-base">C</text>
+              <text x="46" y="60" class="lbl-base">D</text>
+              <text x="65" y="83" class="lbl-base">M</text>
+              <text x="121" y="83" class="lbl-base">N</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — زاویه‌های روبرو و ضلع‌های لوزی",
+            callout: "زاویه‌های روبرو D̂ = B̂ و ضلع‌های DA = AB برابرند.",
+            focus: ["g-adm", "g-abn"],
+            text: `${mt(`${v("D̂")} ${s("=")} ${v("B̂")}`)} ${fa("و")} ${mt(`${v("DA")} ${s("=")} ${v("AB")}`)}`
+          },
+          {
+            label: "مرحله ۲ — برابری نیمه‌ها DM = BN",
+            callout: "چون DC = BC و M, N وسط آن‌ها هستند، DM = BN است.",
+            focus: ["g-adm", "g-abn"],
+            text: `${mt(`${v("DC")} ${s("=")} ${v("BC")} ${s("⇒")} ${frac(v("DC"), n(2))} ${s("=")} ${frac(v("BC"), n(2))} ${s("⇒")} ${v("DM")} ${s("=")} ${v("BN")}`)}`
+          },
+          {
+            label: "مرحله ۳ — هم‌نهشتی به حالت (ض ز ض)",
+            callout: "دو ضلع DA, DM و زاویه بین آن‌ها D̂ با AB, BN و زاویه بین آن‌ها B̂ برابرند.",
+            focus: ["g-adm", "g-abn"],
+            text: `${mt(`${longImplies("(ض ز ض)", true)} ${triAbove(v("ADM"))} ${s("≅")} ${triAbove(v("ABN"))}`)}`
+          }
+        ]
+      },
+      {
+        id: 31,
+        title: `در متوازی‌الاضلاع مقابل، اگر ${mt(v("M"))} و ${mt(v("N"))} و ${mt(v("P"))} و ${mt(v("Q"))} وسط اضلاع باشند، آن‌گاه ${mt(`${v("MN")} ${s("=")} ${v("PQ")}`)}`,
+        given: `${mt(v("ABCD"))} یک متوازی‌الاضلاع است و نقاط ${mt(v("M"))}، ${mt(v("N"))}، ${mt(v("P"))} و ${mt(v("Q"))} وسط اضلاع آن هستند.`,
+        goal: `${mt(`${v("MN")} ${s("=")} ${v("PQ")}`)}`,
+        figCaption: "شکل ۳۱: نقاط وسط اضلاع متوازی‌الاضلاع ABCD",
+        quiz: {
+          q: "برای اثبات برابری MN و PQ، کدام دو مثلث را هم‌نهشت می‌کنیم؟",
+          options: ["BMN و DPQ", "AMQ و CPN", "ABC و CDA", "هیچ‌کدام"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ax = 68, ay = 20, bx = 148, by = 20, cx = 128, cy = 92, dx = 48, dy = 92;
+          const mx = 108, my = 20, nx = 138, ny = 56, px = 88, py = 92, qx = 58, qy = 56;
+          return `
+            <svg viewBox="0 0 196 112">
+              <polygon points="${ax},${ay} ${bx},${by} ${cx},${cy} ${dx},${dy}" class="el-base" />
+              <polygon id="g-bmn" points="${bx},${by} ${mx},${my} ${nx},${ny}" class="el-base" />
+              <polygon id="g-dpq" points="${dx},${dy} ${px},${py} ${qx},${qy}" class="el-base" />
+              <line id="g-mn" x1="${mx}" y1="${my}" x2="${nx}" y2="${ny}" class="el-accent" />
+              <line id="g-pq" x1="${px}" y1="${py}" x2="${qx}" y2="${qy}" class="el-accent" />
+              <text x="56" y="22" class="lbl-base">A</text>
+              <text x="152" y="22" class="lbl-base">B</text>
+              <text x="132" y="98" class="lbl-base">C</text>
+              <text x="35" y="98" class="lbl-base">D</text>
+              <text x="104" y="14" class="lbl-base">M</text>
+              <text x="142" y="60" class="lbl-base">N</text>
+              <text x="84" y="105" class="lbl-base">P</text>
+              <text x="45" y="60" class="lbl-base">Q</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — برابری نیمه‌های اضلاع روبرو",
+            callout: "چون AB = DC و AD = BC و M, N, P, Q وسط اضلاع هستند، MB = DP و BN = DQ است.",
+            focus: ["g-bmn", "g-dpq"],
+            text: `${mt(`${v("MB")} ${s("=")} ${v("DP")}`)} ${fa("و")} ${mt(`${v("BN")} ${s("=")} ${v("DQ")}`)}`
+          },
+          {
+            label: "مرحله ۲ — برابری زاویه‌های روبرو و هم‌نهشتی (ض ز ض)",
+            callout: "زاویه B̂ برابر زاویه D̂ است؛ پس مثلث‌های BMN و DPQ به حالت (ض ز ض) هم‌نهشت‌اند.",
+            focus: ["g-bmn", "g-dpq"],
+            text: `${mt(`${v("B̂")} ${s("=")} ${v("D̂")} ${longImplies("(ض ز ض)", true)} ${triAbove(v("BMN"))} ${s("≅")} ${triAbove(v("DPQ"))}`)}`
+          },
+          {
+            label: "مرحله ۳ — برابری پاره‌خط‌های MN و PQ",
+            callout: "از هم‌نهشتی نتیجه می‌شود MN = PQ.",
+            focus: ["g-mn", "g-pq"],
+            text: `${mt(`${triAbove(v("BMN"))} ${s("≅")} ${triAbove(v("DPQ"))} ${s("⇒")} ${v("MN")} ${s("=")} ${v("PQ")}`)}`
+          }
+        ]
+      },
+      {
+        id: 32,
+        title: `در شکل مقابل، اگر ${mt(v("BC"))} و ${mt(v("AD"))} بر دایره‌ی به مرکز ${mt(v("O"))} مماس باشند، آن‌گاه ${mt(`${v("AD")} ${s("=")} ${v("BC")}`)}`,
+        given: `قطر دایره ${mt(v("AB"))} از مرکز ${mt(v("O"))} می‌گذرد و خط‌های ${mt(v("BC"))} و ${mt(v("AD"))} به ترتیب در نقطه‌های ${mt(v("B"))} و ${mt(v("A"))} بر دایره مماس‌اند و ${mt(v("CD"))} از ${mt(v("O"))} می‌گذرد.`,
+        goal: `${mt(`${v("AD")} ${s("=")} ${v("BC")}`)}`,
+        figCaption: "شکل ۳۲: دو مماس AD و BC در دو سر قطر AB",
+        quiz: {
+          q: "در مثلث‌های OBC و OAD، زاویه‌های Ô₁ و Ô₂ چگونه با هم برابرند؟",
+          options: ["متقابل به رأس‌اند", "متمم هم‌اند", "محاطی‌اند", "قائم‌اند"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ox = 98, oy = 56, R = 28;
+          const ax = 70, ay = 56, bx = 126, by = 56;
+          const cx = 126, cy = 18, dx = 70, dy = 94;
+          return `
+            <svg viewBox="0 0 196 112">
+              <circle cx="${ox}" cy="${oy}" r="${R}" class="el-base" />
+              <line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" class="el-base" />
+              <line id="g-bc" x1="${bx}" y1="${by}" x2="${cx}" y2="${cy}" class="el-accent" />
+              <line id="g-ad" x1="${ax}" y1="${ay}" x2="${dx}" y2="${dy}" class="el-accent" />
+              <line id="g-cd" x1="${cx}" y1="${cy}" x2="${dx}" y2="${dy}" class="el-base" />
+              <path id="g-sq-b" d="${rightSquare(bx, by, cx, cy, ax, ay, 5.5)}" class="el-base" />
+              <path id="g-sq-a" d="${rightSquare(ax, ay, dx, dy, bx, by, 5.5)}" class="el-base" />
+              <text x="58" y="60" class="lbl-base">A</text>
+              <text x="130" y="60" class="lbl-base">B</text>
+              <text x="129" y="16" class="lbl-base">C</text>
+              <text x="58" y="100" class="lbl-base">D</text>
+              <text x="94" y="69" class="lbl-base">O</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — بررسی شرایط (ز ض ز)",
+            callout: "شعاع‌ها OA = OB، مماس بر شعاع عمود است (Â = B̂ = ۹۰°) و Ô₁ = Ô₂ متقابل به رأس‌اند.",
+            focus: ["g-sq-a", "g-sq-b", "g-cd"],
+            text: `${mt(`${v("OA")} ${s("=")} ${v("OB")}`)} ، ${mt(`${v("Â")} ${eqTop("۹۰°")} ${v("B̂")}`)} ، ${mt(`${v("Ô")}${n(1)} ${s("=")} ${v("Ô")}${n(2)}`)}`
+          },
+          {
+            label: "مرحله ۲ — هم‌نهشتی مثلث‌های OBC و OAD",
+            callout: "به حالت (ز ض ز) دو مثلث OBC و OAD هم‌نهشت‌اند.",
+            focus: ["g-cd"],
+            text: `${mt(`${longImplies("(ز ض ز)", true)} ${triAbove(v("OBC"))} ${s("≅")} ${triAbove(v("OAD"))}`)}`
+          },
+          {
+            label: "مرحله ۳ — برابری AD و BC",
+            callout: "از هم‌نهشتی نتیجه می‌شود AD = BC.",
+            focus: ["g-ad", "g-bc"],
+            text: `${mt(`${triAbove(v("OBC"))} ${s("≅")} ${triAbove(v("OAD"))} ${s("⇒")} ${v("AD")} ${s("=")} ${v("BC")}`)}`
+          }
+        ]
+      },
+      {
+        id: 33,
+        title: `اگر ${mt(`${v("BM")} ${s("=")} ${v("CN")}`)} و ${mt(triAbove(v("ABC")))} متساوی‌الساقین باشد، آن‌گاه ${mt(triAbove(v("AMN")))} متساوی‌الساقین است.`,
+        given: `مثلث ${mt(triAbove(v("ABC")))} متساوی‌الساقین است (${mt(`${v("AB")} ${s("=")} ${v("AC")}`)} و نقاط ${mt(v("M"))} و ${mt(v("N"))} روی قاعده ${mt(v("BC"))} قرار دارند به طوری که ${mt(`${v("BM")} ${s("=")} ${v("CN")}`)} است.`,
+        goal: `مثلث ${mt(triAbove(v("AMN")))} متساوی‌الساقین است (${mt(`${v("AM")} ${s("=")} ${v("AN")}`)}).`,
+        figCaption: "شکل ۳۳: نقاط M و N روی قاعده مثلث متساوی‌الساقین ABC",
+        quiz: {
+          q: "در مثلث‌های ABM و ACN، کدام زاویه‌ها با هم برابرند؟",
+          options: ["B̂ و Ĉ (مجاور به قاعده)", "M̂ و N̂", "دو زاویه قائمه", "هیچ‌کدام"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ax = 98, ay = 14, bx = 56, by = 92, cx = 140, cy = 92;
+          const mx = 80, my = 92, nx = 116, ny = 92;
+          return `
+            <svg viewBox="0 0 196 112">
+              <polygon id="g-abm" points="${ax},${ay} ${bx},${by} ${mx},${my}" class="el-base" />
+              <polygon id="g-acn" points="${ax},${ay} ${cx},${cy} ${nx},${ny}" class="el-base" />
+              <line id="g-am" x1="${ax}" y1="${ay}" x2="${mx}" y2="${my}" class="el-accent" />
+              <line id="g-an" x1="${ax}" y1="${ay}" x2="${nx}" y2="${ny}" class="el-accent" />
+              ${tickMark(ax, ay, bx, by, 1, 0.5)}
+              ${tickMark(ax, ay, cx, cy, 1, 0.5)}
+              ${tickMark(bx, by, mx, my, 2, 0.5)}
+              ${tickMark(nx, ny, cx, cy, 2, 0.5)}
+              <text x="94" y="10" class="lbl-base">A</text>
+              <text x="42" y="98" class="lbl-base">B</text>
+              <text x="144" y="98" class="lbl-base">C</text>
+              <text x="75" y="105" class="lbl-base">M</text>
+              <text x="112" y="105" class="lbl-base">N</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — بررسی شرایط (ض ز ض)",
+            callout: "ساق‌های AB = AC، زاویه‌های مجاور قاعده B̂ = Ĉ و پاره‌خط‌های BM = CN برابرند.",
+            focus: ["g-abm", "g-acn"],
+            text: `${mt(`${v("AB")} ${s("=")} ${v("AC")}`)} ، ${mt(`${v("B̂")} ${s("=")} ${v("Ĉ")}`)} ، ${mt(`${v("BM")} ${s("=")} ${v("CN")}`)}`
+          },
+          {
+            label: "مرحله ۲ — هم‌نهشتی مثلث‌های ABM و ACN",
+            callout: "به حالت (ض ز ض) دو مثلث ABM و ACN هم‌نهشت‌اند.",
+            focus: ["g-abm", "g-acn"],
+            text: `${mt(`${longImplies("(ض ز ض)", true)} ${triAbove(v("ABM"))} ${s("≅")} ${triAbove(v("ACN"))}`)}`
+          },
+          {
+            label: "مرحله ۳ — نتیجه متساوی‌الساقین بودن AMN",
+            callout: "از هم‌نهشتی نتیجه می‌شود AM = AN؛ پس مثلث AMN متساوی‌الساقین است.",
+            focus: ["g-am", "g-an"],
+            text: `${mt(`${triAbove(v("ABM"))} ${s("≅")} ${triAbove(v("ACN"))} ${s("⇒")} ${v("AM")} ${s("=")} ${v("AN")}`)}`
+          }
+        ]
+      },
+      {
+        id: 34,
+        title: `در مستطیل مقابل، اگر ${mt(`${v("Â")}${n(1)} ${s("=")} ${v("B̂")}${n(1)}`)}، آن‌گاه ${mt(`${v("AF")} ${s("=")} ${v("BE")}`)}`,
+        given: `${mt(v("ABCD"))} یک مستطیل است و دو پاره‌خط ${mt(v("AF"))} و ${mt(v("BE"))} طوری رسم شده‌اند که ${mt(`${v("Â")}${n(1)} ${s("=")} ${v("B̂")}${n(1)}`)} است.`,
+        goal: `${mt(`${v("AF")} ${s("=")} ${v("BE")}`)}`,
+        figCaption: "شکل ۳۴: مستطیل ABCD و پاره‌خط‌های AF و BE",
+        quiz: {
+          q: "چون Â₁ + Â₂ = ۹۰° و B̂₁ + B̂₂ = ۹۰° و Â₁ = B̂₁، چه نتیجه‌ای می‌گیریم؟",
+          options: ["Â₂ = B̂₂", "Â₂ = ۹۰°", "B̂₂ = ۴۵°", "رابطه‌ای ندارند"],
+          correct: 0
+        },
+        renderSvg: function() {
+          const ax = 48, ay = 20, bx = 148, by = 20, cx = 148, cy = 88, dx = 48, dy = 88;
+          const fx = 72, fy = 88, ex = 124, ey = 88;
+          return `
+            <svg viewBox="0 0 196 112">
+              <rect x="${ax}" y="${ay}" width="${bx - ax}" height="${cy - ay}" class="el-base" />
+              <polygon id="g-adf" points="${ax},${ay} ${dx},${dy} ${fx},${fy}" class="el-base" />
+              <polygon id="g-bce" points="${bx},${by} ${cx},${cy} ${ex},${ey}" class="el-base" />
+              <line id="g-af" x1="${ax}" y1="${ay}" x2="${fx}" y2="${fy}" class="el-accent" />
+              <line id="g-be" x1="${bx}" y1="${by}" x2="${ex}" y2="${ey}" class="el-accent" />
+              <path id="g-sq-d" d="${rightSquare(dx, dy, ax, ay, fx, fy, 6)}" class="el-base" />
+              <path id="g-sq-c" d="${rightSquare(cx, cy, bx, by, ex, ey, 6)}" class="el-base" />
+              <text x="36" y="18" class="lbl-base">A</text>
+              <text x="152" y="18" class="lbl-base">B</text>
+              <text x="152" y="96" class="lbl-base">C</text>
+              <text x="36" y="96" class="lbl-base">D</text>
+              <text x="68" y="102" class="lbl-base">F</text>
+              <text x="120" y="102" class="lbl-base">E</text>
+              <text x="64" y="34" class="lbl-fa">۱</text>
+              <text x="51" y="45" class="lbl-fa">۲</text>
+              <text x="128" y="34" class="lbl-fa">۱</text>
+              <text x="139" y="45" class="lbl-fa">۲</text>
+            </svg>
+          `;
+        },
+        steps: [
+          {
+            label: "مرحله ۱ — برابری زاویه‌های Â₂ و B̂₂",
+            callout: "چون زوایای A و B قائمه (۹۰°) هستند و Â₁ = B̂₁، نتیجه می‌شود Â₂ = B̂₂.",
+            focus: ["g-adf", "g-bce"],
+            text: `${mt(`${v("Â")}${n(1)} ${s("=")} ${v("B̂")}${n(1)} ${s("⇒")} ${v("Â")}${n(2)} ${s("=")} ${v("B̂")}${n(2)}`)}`
+          },
+          {
+            label: "مرحله ۲ — هم‌نهشتی مثلث‌های ADF و BCE (ز ض ز)",
+            callout: "زاویه‌های قائمه D̂ = Ĉ = ۹۰°، اضلاع AD = BC و زاویه‌های Â₂ = B̂₂ برابرند.",
+            focus: ["g-sq-d", "g-sq-c"],
+            text: `${mt(`${longImplies("(ز ض ز)", true)} ${triAbove(v("ADF"))} ${s("≅")} ${triAbove(v("BCE"))}`)}`
+          },
+          {
+            label: "مرحله ۳ — برابری AF و BE",
+            callout: "از هم‌نهشتی نتیجه می‌شود AF = BE.",
+            focus: ["g-af", "g-be"],
+            text: `${mt(`${triAbove(v("ADF"))} ${s("≅")} ${triAbove(v("BCE"))} ${s("⇒")} ${v("AF")} ${s("=")} ${v("BE")}`)}`
+          }
+        ]
+      }
+    ];
+
+    let currentIdx = 0;
+    let currentStep = 0;
+    let mode = "anim"; // "anim" or "game"
+    let score = 0;
+    let completedSet = new Set();
+    let answeredQuizMap = {};
+    let autoPlayTimer = null;
+
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+      const btn = document.getElementById("auto-play-btn");
+      if (btn) btn.textContent = "🎞️ پخش خودکار";
+    }
+
+    function updateScore(delta) {
+      score += delta;
+      document.getElementById("score-val").textContent = toFa(score);
+    }
+
+    function renderPills() {
+      const pillsHost = document.getElementById("theorem-pills");
+      pillsHost.innerHTML = theoremsData.map((tItem, idx) => {
+        const isActive = idx === currentIdx ? "active" : "";
+        const isDone = completedSet.has(tItem.id) ? "completed" : "";
+        return `<button type="button" class="t-pill ${isActive} ${isDone}" data-idx="${idx}">قضیه ${toFa(tItem.id)}</button>`;
+      }).join("");
+
+      pillsHost.querySelectorAll(".t-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          stopAutoPlay();
+          currentIdx = Number(btn.dataset.idx);
+          currentStep = 0;
+          renderAll();
+        });
+      });
+    }
+
+    function applySvgStepHighlight(stepObj) {
+      const svgEl = document.querySelector("#svg-host svg");
+      if (!svgEl) return;
+      svgEl.querySelectorAll("[id]").forEach(el => {
+        el.classList.remove("el-step-focus", "el-congruent-a", "el-congruent-b", "el-dimmed");
+      });
+      if (!stepObj) return;
+      const focusIds = stepObj.focus || [];
+      if (focusIds.length > 0) {
+        svgEl.querySelectorAll(".el-base, .el-dash, .el-accent").forEach(el => {
+          if (el.id && !focusIds.includes(el.id)) {
+            el.classList.add("el-dimmed");
+          }
+        });
+        focusIds.forEach((id, i) => {
+          const target = svgEl.querySelector("#" + CSS.escape(id));
+          if (target) {
+            target.classList.add("el-step-focus");
+            if (focusIds.length === 2) {
+              target.classList.add(i === 0 ? "el-congruent-a" : "el-congruent-b");
+            }
+          }
+        });
+      }
+    }
+
+    function renderQuiz(item) {
+      const quizArea = document.getElementById("quiz-area");
+      if (mode !== "game" || !item.quiz) {
+        quizArea.style.display = "none";
+        return;
+      }
+      quizArea.style.display = "block";
+      document.getElementById("quiz-question-text").textContent = "🎯 چالش تعاملی این قضیه: " + item.quiz.q;
+      const grid = document.getElementById("quiz-options-grid");
+      const fb = document.getElementById("quiz-feedback-text");
+      const prevAns = answeredQuizMap[item.id];
+
+      grid.innerHTML = item.quiz.options.map((opt, idx) => {
+        let cls = "opt-btn";
+        let disabled = "";
+        if (prevAns !== undefined) {
+          disabled = "disabled";
+          if (idx === item.quiz.correct) cls += " correct";
+          else if (idx === prevAns) cls += " wrong";
+        }
+        return `<button type="button" class="${cls}" data-opt="${idx}" ${disabled}>${toFa(opt)}</button>`;
+      }).join("");
+
+      if (prevAns !== undefined) {
+        fb.innerHTML = prevAns === item.quiz.correct
+          ? "<span style='color:#15803d;'>آفرین! پاسخ درست بود (+۱۰ امتیاز). حالا مراحل اثبات را پیش ببرید.</span>"
+          : "<span style='color:#b91c1c;'>پاسخ صحیح در سبز مشخص شده است. می‌توانید مراحل اثبات را ادامه دهید.</span>";
+      } else {
+        fb.textContent = "یک گزینه را انتخاب کنید تا امتیاز بگیرید!";
+      }
+
+      grid.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const chosen = Number(btn.dataset.opt);
+          answeredQuizMap[item.id] = chosen;
+          if (chosen === item.quiz.correct) {
+            updateScore(10);
+          }
+          renderQuiz(item);
+        });
+      });
+    }
+
+    function renderSteps(item) {
+      const stepsHost = document.getElementById("steps-list");
+      const totalSteps = item.steps.length;
+      const isGameLocked = mode === "game" && answeredQuizMap[item.id] === undefined;
+
+      stepsHost.innerHTML = item.steps.map((st, idx) => {
+        const revealed = !isGameLocked && idx <= currentStep;
+        const isCurrent = revealed && idx === currentStep;
+        let cardCls = "step-card";
+        if (isGameLocked) cardCls += " hidden-locked";
+        else if (isCurrent) cardCls += " current";
+        else if (revealed) cardCls += " revealed";
+
+        return `
+          <div class="${cardCls}">
+            <div class="step-head">
+              <span>${st.label}</span>
+              <span>${revealed ? "فعال" : "قفل"}</span>
+            </div>
+            <div class="step-body">
+              ${revealed ? st.text : "ابتدا به سؤال چالشی پاسخ دهید یا دکمه «مرحله بعد» را بزنید تا این مرحله باز شود."}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const revealedCount = isGameLocked ? 0 : Math.min(currentStep + 1, totalSteps);
+      document.getElementById("step-counter-text").textContent =
+        `مرحله ${toFa(revealedCount)} از ${toFa(totalSteps)}`;
+      const pct = totalSteps > 0 ? Math.round((revealedCount / totalSteps) * 100) : 0;
+      document.getElementById("progress-fill").style.width = pct + "%";
+
+      const isDone = revealedCount === totalSteps && totalSteps > 0;
+      document.getElementById("completion-status-text").textContent =
+        isDone ? "✅ اثبات کامل شد" : "در حال حرکت مرحله‌به‌مرحله";
+
+      if (isDone && !completedSet.has(item.id)) {
+        completedSet.add(item.id);
+        updateScore(5);
+        renderPills();
+      }
+
+      const callout = document.getElementById("anim-callout");
+      if (isGameLocked) {
+        callout.textContent = "ابتدا گزینه درست چالش بالا را انتخاب کنید تا انیمیشن گام‌به‌گام شروع شود.";
+      } else if (item.steps[currentStep]) {
+        callout.textContent = item.steps[currentStep].callout;
+        callout.classList.remove("highlight-pulse");
+        void callout.offsetWidth;
+        callout.classList.add("highlight-pulse");
+        applySvgStepHighlight(item.steps[currentStep]);
+      }
+
+      document.getElementById("next-step-btn").disabled = isDone;
+    }
+
+    function renderAll() {
+      const item = theoremsData[currentIdx];
+      document.getElementById("t-badge").textContent =
+        `قضیه ${toFa(item.id)} (شمارنده ${toFa(currentIdx + 1)} از ${toFa(theoremsData.length)})`;
+      document.getElementById("t-title").innerHTML = item.title;
+      document.getElementById("t-given").innerHTML = item.given;
+      document.getElementById("t-goal").innerHTML = item.goal;
+      document.getElementById("t-cap").textContent = toFa(item.figCaption);
+      document.getElementById("svg-host").innerHTML = item.renderSvg();
+
+      document.getElementById("prev-theorem-btn").disabled = currentIdx === 0;
+      document.getElementById("next-theorem-btn").disabled = currentIdx === theoremsData.length - 1;
+
+      renderPills();
+      renderQuiz(item);
+      renderSteps(item);
+    }
+
+    document.getElementById("next-step-btn").addEventListener("click", () => {
+      const item = theoremsData[currentIdx];
+      if (mode === "game" && answeredQuizMap[item.id] === undefined) {
+        answeredQuizMap[item.id] = item.quiz ? item.quiz.correct : 0;
+        renderQuiz(item);
+      }
+      if (currentStep < item.steps.length - 1) {
+        currentStep++;
+        renderSteps(item);
+      } else {
+        stopAutoPlay();
+      }
+    });
+
+    document.getElementById("show-all-btn").addEventListener("click", () => {
+      stopAutoPlay();
+      const item = theoremsData[currentIdx];
+      if (mode === "game" && answeredQuizMap[item.id] === undefined) {
+        answeredQuizMap[item.id] = item.quiz ? item.quiz.correct : 0;
+        renderQuiz(item);
+      }
+      currentStep = item.steps.length - 1;
+      renderSteps(item);
+    });
+
+    document.getElementById("reset-step-btn").addEventListener("click", () => {
+      stopAutoPlay();
+      currentStep = 0;
+      renderSteps(theoremsData[currentIdx]);
+    });
+
+    document.getElementById("auto-play-btn").addEventListener("click", () => {
+      if (autoPlayTimer) {
+        stopAutoPlay();
+        return;
+      }
+      const item = theoremsData[currentIdx];
+      if (mode === "game" && answeredQuizMap[item.id] === undefined) {
+        answeredQuizMap[item.id] = item.quiz ? item.quiz.correct : 0;
+        renderQuiz(item);
+      }
+      if (currentStep >= item.steps.length - 1) {
+        currentStep = 0;
+        renderSteps(item);
+      }
+      document.getElementById("auto-play-btn").textContent = "⏸ توقف پخش";
+      autoPlayTimer = setInterval(() => {
+        const cur = theoremsData[currentIdx];
+        if (currentStep < cur.steps.length - 1) {
+          currentStep++;
+          renderSteps(cur);
+        } else {
+          stopAutoPlay();
+        }
+      }, 2200);
+    });
+
+    document.getElementById("prev-theorem-btn").addEventListener("click", () => {
+      stopAutoPlay();
+      if (currentIdx > 0) {
+        currentIdx--;
+        currentStep = 0;
+        renderAll();
+      }
+    });
+
+    document.getElementById("next-theorem-btn").addEventListener("click", () => {
+      stopAutoPlay();
+      if (currentIdx < theoremsData.length - 1) {
+        currentIdx++;
+        currentStep = 0;
+        renderAll();
+      }
+    });
+
+    document.getElementById("mode-anim-btn").addEventListener("click", () => {
+      stopAutoPlay();
+      mode = "anim";
+      document.getElementById("mode-anim-btn").classList.add("active");
+      document.getElementById("mode-game-btn").classList.remove("active");
+      renderAll();
+    });
+
+    document.getElementById("mode-game-btn").addEventListener("click", () => {
+      stopAutoPlay();
+      mode = "game";
+      document.getElementById("mode-game-btn").classList.add("active");
+      document.getElementById("mode-anim-btn").classList.remove("active");
+      renderAll();
+    });
+
+    document.getElementById("download-html-btn").addEventListener("click", () => {
+      const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Bazi-va-Animation-Esbathaye-Hendesi-5-ta-34.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
